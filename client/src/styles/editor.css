@@ -2,7 +2,7 @@
     position: relative;
     width: 100%;
     height: fit-content;
-    padding: 0.75rem 0.5rem;
+    padding: 0.5rem;
     border-radius: 0.5em;
     background-color: #161A1F;
     border: 1px solid #2A2F35;
@@ -18,7 +18,7 @@
     gap: 0.25rem;
     z-index: 100;
     overflow-x: scroll;
-    margin-bottom: 0.25rem;
+    margin-bottom: 1rem;
     height: 100%;
 }
 
@@ -71,10 +71,9 @@
 
 .toolbar-absolute {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    right: 0.5rem;
+    bottom: 0.5rem;
     z-index: 100;
-    margin: 0.5rem;
 }
 
 .content-editor li {

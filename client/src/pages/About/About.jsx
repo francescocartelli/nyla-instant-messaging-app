@@ -4,14 +4,14 @@ import { Logo } from '@/components/Icons'
 
 function AboutPage() {
     return <div className="d-flex flex-row flex-grow-1 justify-content-center align-items-center gap-2">
-        <div className="d-flex flex-column gap-5">
+        <div className="d-flex flex-column">
             <div className="d-flex flex-column align-items-center">
                 <Logo fontSize={96} />
                 <h1 className="text-center fore-2 m-0">Welcome to <i><b>Nyla</b></i></h1>
                 <p className="text-center fs-120">
                     <i><b>Nyla</b> is an open source instant messaging app.</i><br />
                 </p>
-                <a href="https://github.com/francescocartelli/nyla-instant-messaging-app" className="button-wrap fore-1">
+                <a href="https://github.com/francescocartelli/nyla-instant-messaging-app" className="button-wrap fore-1 mt-4">
                     show me the code <Github className="fore-2 size-2" />
                 </a>
             </div>

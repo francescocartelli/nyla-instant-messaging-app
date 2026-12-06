@@ -1,4 +1,6 @@
 .google-sign-in-link {
+  display: flex;
+  align-items: center;
   border: 1px solid #2A2F35;
   border-radius: 2rem;
   padding: 0.5rem;

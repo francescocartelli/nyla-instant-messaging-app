@@ -65,7 +65,11 @@ const RTEditor = forwardRef(function RTEditor({ value = initialValue, setValue, 
                 <Editable autoFocus className='content-editor' renderLeaf={renderLeaf} renderElement={renderElement} {...props} />
             </div>
         </Slate>
-        {toolbar && <button type="button" onClick={toggleToolbarVisibility} className='editor-button toolbar-absolute'>{isToolbarVisible ? <X /> : <ThreeDots />}</button>}
+        {toolbar && <div className='toolbar-absolute'>
+            <button type="button" onClick={toggleToolbarVisibility} className='editor-button'>
+                {isToolbarVisible ? <X /> : <ThreeDots />}
+            </button>
+        </div>}
     </div>
 })
 

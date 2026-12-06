@@ -33,7 +33,7 @@ function MainContainer({ children }) {
 }
 
 function BodyContainer({ children }) {
-  return <div className='d-flex flex-column max-w-body-container flex-grow-1 adaptive-p mt-4-r'>
+  return <div className='d-flex flex-column max-w-body-container flex-grow-1 adaptive-p mt-2'>
     {children}
   </div>
 }

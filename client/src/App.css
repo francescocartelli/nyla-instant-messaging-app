@@ -1,13 +1,12 @@
 .main-container {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  background-color: #1A1D21;
   display: flex;
   flex-direction: column;
   align-items: center;
+  background-color: #1A1D21;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .max-w-body-container {

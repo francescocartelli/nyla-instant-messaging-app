@@ -21,7 +21,7 @@ function TimedPortal({ threshold, children }) {
 }
 
 function RepliedToCard({ id, senderUsername, content, createdAtTime, isRichText }) {
-    return <div className={`d-flex flex-column card-1 min-w-100 message-card-width break-word align-self-start`}>
+    return <div className={`d-flex flex-column card-1 min-w-100 message-card-width break-word align-self-start mb-2`}>
         <span className="fore-2 fs-80 fw-600" >{senderUsername}</span>
         {isRichText ?
             <RTViewer key={id} value={content} /> :
@@ -50,7 +50,7 @@ export default function MessageCard({ message, onUpdate, onDelete, onReplyTo }) 
         <div className={`d-flex flex-column card-1 min-w-100 message-card-width break-word ${message.isFromOther ? "align-self-start" : "align-self-end"} ${message.isSenderChanged ? "mt-2" : ""}`}
             style={{ width: isEdit ? '100%' : 'auto' }}>
             {message.repliedTo && <>
-                <i className="fore-2 fs-80">replied to</i>
+                <i className="fore-2 fs-80 mb-2">replied to</i>
                 <RepliedToCard {...message.repliedTo} />
             </>}
             {message.isSenderVisible && !isDeleted && <span className="fore-2 fs-80 fw-600">{message.senderUsername}</span>}
