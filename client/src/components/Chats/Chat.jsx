@@ -21,7 +21,7 @@ function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete
         return unsubDeleteChat
     }, [onDeleteChatSubscription, onChatDelete])
 
-    return <div className="d-flex flex-row card-1 align-items-center gap-2">
+    return <div className="d-flex flex-row card-1 align-items-center gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
         <StatusLayout status={chatStatus}
             loading={<>
                 <div className="skeleton skeleton-icon-round-2"></div>

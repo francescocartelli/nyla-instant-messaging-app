@@ -58,7 +58,7 @@ function NewChatEditorPage({ user }) {
 
     const isSubmitButtonDisabled = useMemo(() => isLoading || chat.users?.length < 2 || chat.name === "", [isLoading, chat])
 
-    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-3 mt-2 mb-1 h-0">
+    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-3 mt-2 mb-1">
         <NewChatBasicSettings close={onClose} name={chat.name} onChange={onChangeGroupName} />
         <UsersManager isAdmin={true} renderUserInSearch={renderUser} renderUserInChat={renderUser} users={chat.users} onSearch={userAPI.getUsers} />
         <Button disabled={isSubmitButtonDisabled} onClick={onSubmit}>Create Group Chat</Button>

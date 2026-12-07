@@ -14,6 +14,9 @@
     border: 1px solid #2A2F35;
     transition: 0.2s linear;
     text-wrap: nowrap;
+    min-height: 3.25rem;
+    min-width: 3.25rem;
+    flex-shrink: 0;
 }
 
 .button-wrap:hover {

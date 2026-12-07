@@ -31,7 +31,7 @@ function SettingsPage({ user, setUser }) {
         navigate('/')
     }, redirectTime)
 
-    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-4 mt-4 scroll-y h-0">
+    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-4 mt-4">
         <Title>Profile Details</Title>
         <p className="fore-1">Update your profile details to ensure accurate and up-to-date information are provided.</p>
         <SettingSection title='Bio' footer='Your personal bio will be visible to those viewing your profile informations.'>

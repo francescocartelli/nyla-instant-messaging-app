@@ -44,8 +44,8 @@ function ChatsPage() {
     const toggleOptions = useCallback(option => setSelectedOption(selectedOption === option ? null : option), [selectedOption])
 
     return <div className="d-flex flex-column gap-3 mt-2 mb-2 align-self-stretch flex-grow-1">
-        <div className="d-flex flex-column gap-3 align-self-stretch flex-grow-1">
-            <div className="d-flex flex-row gap-2 scroll-x">
+        <div className="d-flex flex-column gap-3 align-self-stretch flex-grow-1" style={{ position: 'relative' }}>
+            <div className="d-flex flex-row gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
                 <div className={`flex-row gap-2 ${selectedOption ? "hide-small" : "d-flex"}`}>
                     <Button onClick={() => toggleOptions("group")}><PlusCircleFill className="fore-2-btn size-1" /></Button>
                     <Button onClick={() => toggleOptions("order")} disabled={chats.length < 2}><ArrowDownUp className="fore-2 size-1" /></Button>
@@ -59,7 +59,7 @@ function ChatsPage() {
                 }} />
                 {selectedOption && <Button onClick={() => setSelectedOption(null)}><XCircleFill className="fore-2 size-1" /></Button>}
             </div>
-            <div className="d-flex flex-column gap-3 flex-grow-1 scroll-y h-0">
+            <div className="d-flex flex-column gap-3 flex-grow-1">
                 <StatusLayout status={chatsStatus}
                     loading={[...Array(10).keys()].map((i) => <ChatCardSketeleton key={`chat-skeleton-${i}`} />)}
                     ready={<>
@@ -70,7 +70,7 @@ function ChatsPage() {
                 />
             </div>
         </div>
-        <div className="align-self-center">
+        <div className="align-self-center" style={{ position: 'sticky', bottom: '1rem', zIndex: 100 }}>
             <PagesControl page={chatsPage} nPages={chatsNPages} onChangePage={setChatsPage} disabled={!chatsStatus.isReady} />
         </div>
     </div>

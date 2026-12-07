@@ -11,14 +11,14 @@ function Title({ children }) {
 }
 
 function SectionTitle({ children }) {
-    return <h5 className="fore-2 m-0">{children}</h5>
+    return <h5 className="fore-2 mt-2 mb-2">{children}</h5>
 }
 
 function SettingSection({ title, children, footer }) {
     return <div className='d-flex flex-column align-items-stretch gap-2'>
         <SectionTitle>{title}</SectionTitle>
         {children}
-        <p className="fore-2 fs-80">{footer}</p>
+        <p className="fore-2 fs-80 m-0">{footer}</p>
     </div>
 }
 

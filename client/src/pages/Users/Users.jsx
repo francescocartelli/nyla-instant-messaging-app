@@ -28,7 +28,7 @@ function UsersSearchPage({ user }) {
             .catch(err => { console.log(err); redirectStatusActions.setError() })
     }
 
-    return <div className="d-flex flex-grow-1 align-self-stretch mt-2 mb-2 h-0">
+    return <div className="d-flex flex-grow-1 align-self-stretch mt-2 mb-2">
         <UsersSearchList onSearch={userAPI.getUsers} onRenderItem={(u) => <UserCard key={u.id} user={u}>
             <div className="d-flex flex-grow-1 justify-content-end gap-2">
                 {user.id === u.id ?

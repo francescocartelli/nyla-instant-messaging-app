@@ -82,7 +82,7 @@ function UsersSearchList({ onSearch, onRenderItem = () => { } }) {
 
     const [userSearchStatus, userSearchStatusActions] = useStatus({ isReady: true })
 
-    return <div className="d-flex flex-column gap-3 flex-grow-1 scroll-y">
+    return <div className="d-flex flex-column gap-3 flex-grow-1">
         <UsersSearchInput onSearch={onSearch} value={userSearch} onChange={setUserSearch}
             onLoading={() => userSearchStatusActions.setLoading()}
             onReady={(u) => { setUsers(u); userSearchStatusActions.setReady() }}
@@ -109,7 +109,7 @@ function UsersManager({ isAdmin, renderUserInSearch, renderUserInChat, users, on
             <span className="fs-110 fw-500 flex-grow-1">Users in chat: {users?.length}</span>
             {isAdmin && <Button onClick={() => setSearchVisible(p => !p)}>{isSearchVisible ? "Show users" : "Add users"}</Button>}
         </div>
-        <div className="d-flex flex-grow-1 scroll-y h-0">
+        <div className="d-flex flex-grow-1" style={{ maxHeight: '20rem' }}>
             {isSearchVisible ?
                 <UsersSearchList onSearch={onSearch} onRenderItem={renderUserInSearch} /> :
                 <UserList users={users} status={{ isReady: true }} onRenderItem={renderUserInChat} onEmpty={() => <EmptyUserList />} />}

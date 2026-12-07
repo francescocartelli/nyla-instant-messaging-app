@@ -56,7 +56,7 @@ function MessagesContainer({
         )
 
     return <>
-        <div className="d-flex flex-column flex-grow-1 h-0 gap-2 scroll-y pr-2 pl-2">
+        <div className="d-flex flex-column flex-grow-1 gap-2 pr-2 pl-2">
             {messagesCursor.current !== null && <Button onClick={onGetPreviousMessagesClick} disabled={!messagesRefetchStatus.isReady}>
                 <StatusLayout status={messagesRefetchStatus}
                     loading={<>Loading...</>}
@@ -70,7 +70,7 @@ function MessagesContainer({
             />
             <div ref={lastRef} style={{ color: "transparent" }}>_</div>
         </div>
-        <div className="position-relative">
+        <div style={{ position: 'sticky', bottom: '1rem', zIndex: 100 }}>
             {newMessagesNumber > 0 && <NewMessagesBadge onClick={onNewMessagesBadgeClick} count={newMessagesNumber} />}
             {replyTo && <ReplyToEditor replyTo={replyTo} clearReplyTo={clearReplyTo} />}
             <div className="d-flex flex-row gap-2 align-items-center card-1">
