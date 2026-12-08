@@ -1,36 +1,28 @@
 .back-1 {
-    background-color: #212529;
+    background-color: var(--color-bg-subtle);
 }
 
 .back-2 {
-    background-color: #161A1F;
+    background-color: var(--color-surface);
 }
 
 .fore-1 {
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
 }
 
 .fore-2 {
-    color: #717A85 !important;
+    color: var(--text-secondary) !important;
 }
 
 .fore-success {
-    color: #278ddb;
+    color: var(--color-success);
 }
 
 .fore-danger {
-    color: #e24d24;
-}
-
-.fore-2-btn {
-    color: #717A85;
-}
-
-.fore-2-btn:hover {
-    color: #aab1ba;
+    color: var(--color-danger);
 }
 
 .fore-2-neg {
-    background-color: #717A85 !important;
-    color: #212529;
+    background-color: var(--text-secondary) !important;
+    color: var(--color-bg-subtle);
 }

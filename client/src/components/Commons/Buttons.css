@@ -7,11 +7,11 @@
     text-transform: uppercase;
     font-weight: 600;
     font-size: 0.9rem;
-    background-color: #161A1F;
+    background-color: var(--color-surface);
     border-radius: 0.5em;
     padding: 0.5em;
-    color: #ffffff;
-    border: 1px solid #2A2F35;
+    color: var(--text-secondary);
+    border: 1px solid var(--color-border);
     transition: 0.2s linear;
     text-wrap: nowrap;
     min-height: 3.25rem;
@@ -20,9 +20,9 @@
 }
 
 .button-wrap:hover {
-    background-color: #262c34;
-    border: 1px solid #545b63;
-    color: #ffffff;
+    background-color: var(--color-surface-hover);
+    border: 1px solid var(--color-border-hover);
+    color: var(--text-secondary-hover);
     transition: 0.2s linear;
     text-decoration: none;
 }
@@ -32,8 +32,24 @@
     transition: 0.2s linear;
 }
 
-.button-wrap:disabled:hover {
+.ghost-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    background-color: transparent;
+    padding: 0px;
+    color: var(--text-secondary);
+    border: none;
+    transition: 0.2s linear;
+}
+
+.ghost-button:hover {
+    color: var(--text-secondary-hover);
+}
+
+.ghost-button:disabled {
     opacity: 50%;
-    border: 1px solid #2A2F35;
     transition: 0.2s linear;
 }

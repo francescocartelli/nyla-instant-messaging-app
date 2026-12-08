@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Person, PersonXFill, Search, XCircleFill } from 'react-bootstrap-icons'
 
 import { ErrorAlert } from '@/components/Commons/Alerts'
-import { Button } from '@/components/Commons/Buttons'
+import { Button, GhostButton } from '@/components/Commons/Buttons'
 import { Text } from '@/components/Commons/Inputs'
 import { StatusLayout } from '@/components/Commons/Layout'
 
@@ -46,7 +46,7 @@ function UserCardSkeletons({ nItems }) {
 function UserList({ users, status, onEmpty, onRenderItem }) {
     return <div className="d-flex flex-column gap-3 flex-grow-1 scroll-y">
         <StatusLayout status={status}
-            loading={<UserCardSkeletons nItems={10}/>}
+            loading={<UserCardSkeletons nItems={10} />}
             ready={users?.length > 0 ? users.map(u => onRenderItem(u)) : onEmpty()}
             error={<div className="d-flex flex-grow-1 align-items-center justify-content-center m-2"><ErrorAlert /></div>}
         />
@@ -72,7 +72,11 @@ function UsersSearchInput({ value, onChange, onSearch, onLoading, onReady, onErr
     return <div className="d-flex flex-row gap-2" >
         <Text title="User search:" autoComplete="new-password" value={value} placeholder="Search by username..." onChange={onChangeValue}
             left={<Search className="size-1 fore-2" />}
-            right={value === "" ? <></> : <XCircleFill onClick={() => onChangeValue({ target: { value: "" } })} className="size-1 fore-2-btn" />} />
+            right={value === ""
+                ? <></>
+                : <GhostButton aria-label='Clear searched user value' onClick={() => onChangeValue({ target: { value: "" } })}>
+                    <XCircleFill />
+                </GhostButton>} />
     </div>
 }
 

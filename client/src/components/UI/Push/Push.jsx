@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 
 import { flatRTNodes } from '@/components/SEditor/utils'
 import { WebSocketContext, channelTypes } from '@/components/Ws/WsContext'
+import { GhostButton } from '@/components/commons/Buttons'
 
 import '@/styles/style.css'
 
@@ -22,7 +23,9 @@ function Notification({ title, text, onClick, onClose, delay = 4000 }) {
             <span className='fore-2 fs-80 text-truncate'>{title}</span>
             <span className='m-0 push-text'>{text}</span>
         </div>
-        <XCircle className='fore-2-btn size-1 flex-shrink-0' onClick={(ev) => { ev.stopPropagation(); onClose() }} />
+        <GhostButton aria-label='Close notification' onClick={(ev) => { ev.stopPropagation(); onClose() }}>
+            <XCircle />
+        </GhostButton>
     </div>
 }
 

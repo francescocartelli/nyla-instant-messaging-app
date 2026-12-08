@@ -1,6 +1,6 @@
 .app-title {
   font-size: 4em;
-  color: #ffffff;
+  color: var(--text-primary);
   font-weight: 800;
   letter-spacing: 0.05em;
 }

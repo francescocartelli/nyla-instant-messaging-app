@@ -36,7 +36,7 @@ function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete
                     <span className="fs-110 fw-500">{chat.chatName}</span>
                     {chat.isGroup && <span className="fs-80 fore-2">{`${chat.nUsers} users`}</span>}
                 </div>
-                <Button className="circle" onClick={onOpenChatEditor}><ThreeDotsVertical className="fore-2-btn size-1" /></Button></>}
+                <Button className="circle" onClick={onOpenChatEditor}><ThreeDotsVertical className="size-1" /></Button></>}
             error={isUnauthorized ?
                 <ChatAlert icon={<KeyFill className="size-2 fore-2" />} title="The requested chat is protected..." subtitle="You do not have permission to access to this chat" /> :
                 <ChatAlert icon={<QuestionCircle className="size-2 fore-2" />} title="The requested chat cannot be loaded..." subtitle="Maybe the chat was deleted or the link is compromised" />}

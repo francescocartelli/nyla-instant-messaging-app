@@ -1,7 +1,6 @@
 import { ChevronRight, ClockHistory, PeopleFill, SortNumericDown, SortNumericUp } from 'react-bootstrap-icons'
-import { Link } from 'react-router-dom'
 
-import { Button, LinkButton } from '@/components/Commons/Buttons'
+import { Button, LinkButton, LinkGhostButton } from '@/components/Commons/Buttons'
 import { Tab } from '@/components/Commons/Layout'
 import { PeopleChat, PersonChat } from '@/components/Icons'
 
@@ -17,7 +16,7 @@ function ChatCard({ chat, relativeDateTime }) {
                 {chat.isGroup && <span className={spanClassname}><PeopleFill className="size-1 fore-2" /> <i><b>{chat.nUsers}</b> users</i></span>}
             </div>
         </div>
-        <Link to={`/chats/${chat.id}`}><ChevronRight className="size-2 fore-2-btn" /></Link>
+        <LinkGhostButton to={`/chats/${chat.id}`} aria-label={`Open "${chat.name}" chat`}><ChevronRight className="size-1" /></LinkGhostButton>
     </div>
 }
 
@@ -37,18 +36,18 @@ function ChatCardSketeleton() {
 
 function NewChatButton() {
     return <div className="d-flex flex-row gap-2">
-        <LinkButton className="col fore-1" to="/people">Direct<PersonChat className="size-1" /></LinkButton>
-        <LinkButton className="col fore-1" to="/chats/new">Group<PeopleChat className="size-1" /></LinkButton>
+        <LinkButton aria-label='Create new direct chat' to="/people">Direct<PersonChat className="size-1" /></LinkButton>
+        <LinkButton aria-label='Create new group chat' to="/chats/new">Group<PeopleChat className="size-1" /></LinkButton>
     </div>
 }
 
 function OrderOption({ isAsc = false, setAsc = () => { }, ...props }) {
     return <div className="d-flex flex-row gap-2 align-items-center">
         <span className="fore-2 text-nowrap"><i>Sorted by date: <b>{isAsc ? "ascending" : "descending"}</b></i></span>
-        <Button onClick={() => setAsc(p => !p)} {...props}>
-            {isAsc ?
-                <SortNumericUp className="fore-1 size-1" /> :
-                <SortNumericDown className="fore-1 size-1" />}
+        <Button aria-label={`Sort in ${isAsc ? 'descending' : 'ascending'} order`} onClick={() => setAsc(p => !p)} {...props}>
+            {isAsc
+                ? <SortNumericUp className="size-1" />
+                : <SortNumericDown className="size-1" />}
         </Button>
     </div>
 }
@@ -62,10 +61,10 @@ function FilterOption({ isGroup = false, setGroup = () => { }, onReset = () => {
     return <div className="d-flex flex-row gap-2 align-items-center">
         <span className="fore-2 text-nowrap"><i>Filter by:</i></span>
         <div className="d-flex flex-row gap-2 align-items-center">
-            <div className="tabs-layout card-1 gap-1 p-0">
-                <Tab onClick={() => onSetGroupClick(null)} isActive={isGroup === null} disabled={disabled}>None</Tab>
-                <Tab onClick={() => onSetGroupClick(true)} isActive={isGroup === true} disabled={disabled}>Group</Tab>
-                <Tab onClick={() => onSetGroupClick(false)} isActive={isGroup === false} disabled={disabled}>Direct</Tab>
+            <div className="tabs-layout card-1 p-0">
+                <Tab aria-label='Show all chats' onClick={() => onSetGroupClick(null)} isActive={isGroup === null} disabled={disabled}>None</Tab>
+                <Tab aria-label='Show group chats only' onClick={() => onSetGroupClick(true)} isActive={isGroup === true} disabled={disabled}>Group</Tab>
+                <Tab aria-label='Show direct chats only' onClick={() => onSetGroupClick(false)} isActive={isGroup === false} disabled={disabled}>Direct</Tab>
             </div>
         </div>
     </div>

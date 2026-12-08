@@ -55,9 +55,9 @@ function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onS
         <StatusLayout status={submitStatus}
             loading={<Button disabled><Hourglass className="fore-2 size-1" /></Button>}
             ready={isEditing ? <>
-                <Button disabled={isInvalid || confirmDisabled} onClick={onSubmitClick}><Check2 className="fore-2 size-1" /></Button>
-                <Button onClick={onCancelClick}><XCircle className="fore-2 size-1" /></Button>
-            </> : <Button onClick={onEditClick} disabled={editDisabled}><Pencil className="fore-2 size-1" /></Button>}
+                <Button aria-label='Confirm edit' disabled={isInvalid || confirmDisabled} onClick={onSubmitClick}><Check2 className="fore-2 size-1" /></Button>
+                <Button aria-label='Cancel edit' onClick={onCancelClick}><XCircle className="fore-2 size-1" /></Button>
+            </> : <Button aria-label='Edit' onClick={onEditClick} disabled={editDisabled}><Pencil className="fore-2 size-1" /></Button>}
         />
     </form>
 }

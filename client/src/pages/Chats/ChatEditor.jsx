@@ -40,7 +40,7 @@ function UserInChat({ user, onAdd, onRemove, onAdmin, onLeave, isSelf, isSelecte
         ]
 
     return <UserCard user={user} badges={<UserBadges isSelf={isSelf} isAdmin={user.isAdmin} />}>
-        <div className={`d-flex flex-grow-1 justify-content-end ga˚p-2 align-items-center more-options`}>
+        <div className={`d-flex flex-grow-1 justify-content-end gap-2 align-items-center`}>
             {isLoading ? <Button disabled><Hourglass className="fore-2 size-1" /></Button> : <MoreOptions buttons={buttons} />}
         </div>
     </UserCard>
@@ -87,9 +87,9 @@ function ExistingChatBasicSettings({ chat, setChat, isAdmin, close }) {
             <Text className="flex-grow-1" placeholder="Group name..." disabled={!isEditingChat} value={chatName} onChange={ev => setChatName(ev.target.value)} />
             {isAdmin && <div>{isEditingChat ?
                 <div className="d-flex flex-row gap-2">
-                    <Button disabled={chatNameStatus.isLoading} onClick={onClickCancelEditChatName}><XCircle className="fore-2-btn size-1" /></Button>
-                    <Button disabled={chatNameStatus.isLoading} onClick={onClickConfirmEditChatName}><Check2 className="fore-2-btn size-1" /></Button>
-                </div> : <Button onClick={() => setEditingChat(true)}><Pencil className="fore-2-btn size-1" /></Button>
+                    <Button aria-label='Cancel new chat name' disabled={chatNameStatus.isLoading} onClick={onClickCancelEditChatName}><XCircle className="size-1" /></Button>
+                    <Button aria-label='Confirm new chat name' disabled={chatNameStatus.isLoading} onClick={onClickConfirmEditChatName}><Check2 className="size-1" /></Button>
+                </div> : <Button aria-label='Edit chat name' onClick={() => setEditingChat(true)}><Pencil className="size-1" /></Button>
             }</div>}
         </div>}
     </BasicSettings>

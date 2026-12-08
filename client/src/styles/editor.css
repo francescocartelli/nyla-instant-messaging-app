@@ -4,8 +4,8 @@
     height: fit-content;
     padding: 0.5rem;
     border-radius: 0.5em;
-    background-color: #161A1F;
-    border: 1px solid #2A2F35;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     min-width: 0;
 }
 
@@ -47,26 +47,25 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border: 1px solid #2A2F35;
+    border: 1px solid var(--color-border);
     background-color: transparent;
+    color: var(--text-secondary);
     border-radius: 1rem;
     max-width: 2rem;
     max-height: 2rem;
     aspect-ratio: 1;
+    transition: 0.2s;
 }
 
 .editor-button:hover {
-    border: 1px solid #2A2F35;
-    background-color: #212529;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-subtle);
+    color: var(--text-secondary-hover);
 }
 
-.editor-button.active {
-    background-color: #262c34;
-    color: transparent;
-}
-
-.editor-button svg {
-    color: #a0a0a0;
+.editor-button.active, .editor-button.active:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--text-primary);
 }
 
 .toolbar-absolute {
@@ -74,8 +73,4 @@
     right: 0.5rem;
     bottom: 0.5rem;
     z-index: 100;
-}
-
-.content-editor li {
-    color: #f0f0f0;
 }

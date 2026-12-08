@@ -1,36 +1,36 @@
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 * {
-  margin: 0;
+	margin: 0;
 }
 
 html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  font-size: 14px;
-  width: 100%;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	font-size: 14px;
+	width: 100%;
 }
 
 body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	min-width: 100%;
+	min-height: 100vh;
+	min-height: 100dvh;
 
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+		'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+		sans-serif;
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 
-  background-color: #1A1D21;
+	background-color: var(--color-bg);
 }
 
 img,
@@ -38,19 +38,19 @@ picture,
 video,
 canvas,
 svg {
-  display: block;
-  max-width: 100%;
+	display: block;
+	max-width: 100%;
 }
 
 input,
 button,
 textarea,
 select {
-  font: inherit;
+	font: inherit;
 }
 
 button {
-  cursor: pointer;
+	cursor: pointer;
 }
 
 h1,
@@ -59,27 +59,89 @@ h3,
 h4,
 h5,
 h6 {
-  line-height: 1.2;
+	line-height: 1.2;
 }
 
 p {
-  overflow-wrap: break-word;
-  line-height: 1.5;
+	overflow-wrap: break-word;
+	line-height: 1.5;
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+	color: inherit;
+	text-decoration: none;
 }
 
 #root {
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+	width: 100%;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--color-primary: #dce1e6;
+
+		--color-success: #278ddb;
+		--color-danger: #e24d24;
+		--color-warning: #c37c7c80;
+
+		--color-bg: #e2e5e9;
+		--color-bg-subtle: #e9ecef;
+
+		--color-surface: #f1f3f5;
+		--color-surface-hover: #e2e6eb;
+
+		--color-border: #d3d8df;
+		--color-border-hover: #929ba6;
+		--color-border-highlight: #50555a;
+		--color-border-warning: #a2505080;
+
+		--text-primary: #171c22;
+		--text-primary-hover: #3c5b7f;
+		--text-secondary: #59636f;
+		--text-secondary-hover: rgb(136, 172, 220);
+
+		--color-neutral-1: hsl(200, 20%, 80%);
+		--color-neutral-2: hsl(200, 20%, 95%);
+
+		--shadow-first: 0px 0px 6px 0px #949fae;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-primary: #181d20;
+
+		--color-success: #278ddb;
+		--color-danger: #e24d24;
+		--color-warning: #b6454580;
+
+		--color-bg: #1A1D21;
+		--color-bg-subtle: #212529;
+
+		--color-surface: #161A1F;
+		--color-surface-hover: #262c34;
+
+		--color-border: #2A2F35;
+		--color-border-hover: #545b63;
+		--color-border-highlight: #50555a;
+		--color-border-warning: #dc656580;
+
+		--text-primary: #eef2f5;
+		--text-primary-hover: #eef2f5;
+		--text-secondary: #8d96a2;
+		--text-secondary-hover: #c6ccd3;
+
+		--color-neutral-1: hsl(200, 20%, 80%);
+		--color-neutral-2: hsl(200, 20%, 95%);
+
+		--shadow-first: 0px 0px 6px 0px #51575f;
+	}
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+	font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 p,
@@ -90,16 +152,16 @@ h3,
 h4,
 h5,
 h6 {
-  color: #ffffff;
+	color: var(--text-primary);
 }
 
 @supports (height: 100dvh) {
 
-  html,
-  body,
-  #root {
-    min-height: 100dvh;
-  }
+	html,
+	body,
+	#root {
+		min-height: 100dvh;
+	}
 }
 
 /* =========================================
@@ -107,91 +169,91 @@ h6 {
    ========================================= */
 
 .d-flex {
-  display: flex !important;
+	display: flex !important;
 }
 
 .flex-row {
-  flex-direction: row !important;
+	flex-direction: row !important;
 }
 
 .flex-column {
-  flex-direction: column !important;
+	flex-direction: column !important;
 }
 
 .flex-grow {
-  flex-grow: 1 !important;
+	flex-grow: 1 !important;
 }
 
 .flex-grow-1 {
-  flex-grow: 1 !important;
+	flex-grow: 1 !important;
 }
 
 .flex-shrink- {
-  flex-shrink: 1 !important;
+	flex-shrink: 1 !important;
 }
 
 .flex-basis {
-  flex-basis: auto;
+	flex-basis: auto;
 }
 
 .flex-direction {
-  flex-direction: inherit;
+	flex-direction: inherit;
 }
 
 .flex-start {
-  justify-content: flex-start !important;
+	justify-content: flex-start !important;
 }
 
 .flex-end {
-  justify-content: flex-end !important;
+	justify-content: flex-end !important;
 }
 
 .align-items-center {
-  align-items: center !important;
+	align-items: center !important;
 }
 
 .align-items-start {
-  align-items: flex-start !important;
+	align-items: flex-start !important;
 }
 
 .align-items-stretch {
-  align-items: stretch !important;
+	align-items: stretch !important;
 }
 
 .justify-content-between {
-  justify-content: space-between !important;
+	justify-content: space-between !important;
 }
 
 .justify-content-center {
-  justify-content: center !important;
+	justify-content: center !important;
 }
 
 .justify-content-end {
-  justify-content: flex-end !important;
+	justify-content: flex-end !important;
 }
 
 .align-self-auto {
-  align-self: auto !important;
+	align-self: auto !important;
 }
 
 .align-self-start {
-  align-self: flex-start !important;
+	align-self: flex-start !important;
 }
 
 .align-self-center {
-  align-self: center !important;
+	align-self: center !important;
 }
 
 .align-self-end {
-  align-self: flex-end !important;
+	align-self: flex-end !important;
 }
 
 .align-self-stretch {
-  align-self: stretch !important;
+	align-self: stretch !important;
 }
 
 .align-self-baseline {
-  align-self: baseline !important;
+	align-self: baseline !important;
 }
 
 /* =========================================
@@ -199,14 +261,14 @@ h6 {
    ========================================= */
 
 .flex-row-col-adaptive {
-  display: flex;
-  flex-direction: row;
+	display: flex;
+	flex-direction: row;
 }
 
 @media (max-width: 767.98px) {
-  .flex-row-col-adaptive {
-    flex-direction: column;
-  }
+	.flex-row-col-adaptive {
+		flex-direction: column;
+	}
 }
 
 /* =========================================
@@ -215,43 +277,43 @@ h6 {
    ========================================= */
 
 .m-0 {
-  margin: 0 !important;
+	margin: 0 !important;
 }
 
 .m-2 {
-  margin: 0.5rem !important;
+	margin: 0.5rem !important;
 }
 
 .mb-0 {
-  margin-bottom: 0 !important;
+	margin-bottom: 0 !important;
 }
 
 .mb-1 {
-  margin-bottom: 0.25rem !important;
+	margin-bottom: 0.25rem !important;
 }
 
 .mb-2 {
-  margin-bottom: 0.5rem !important;
+	margin-bottom: 0.5rem !important;
 }
 
 .mb-3 {
-  margin-bottom: 1rem !important;
+	margin-bottom: 1rem !important;
 }
 
 .mb-4 {
-  margin-bottom: 1.5rem !important;
+	margin-bottom: 1.5rem !important;
 }
 
 .mt-2 {
-  margin-top: 0.5rem !important;
+	margin-top: 0.5rem !important;
 }
 
 .mt-3 {
-  margin-top: 1rem !important;
+	margin-top: 1rem !important;
 }
 
 .mt-4 {
-  margin-top: 1.5rem !important;
+	margin-top: 1.5rem !important;
 }
 
 /* =========================================
@@ -259,35 +321,35 @@ h6 {
    ========================================= */
 
 .p-0 {
-  padding: 0 !important;
+	padding: 0 !important;
 }
 
 .p-2 {
-  padding: 0.5rem !important;
+	padding: 0.5rem !important;
 }
 
 .pb-0 {
-  padding-bottom: 0 !important;
+	padding-bottom: 0 !important;
 }
 
 .pl-2 {
-  padding-left: 0.5rem !important;
+	padding-left: 0.5rem !important;
 }
 
 .pl-4 {
-  padding-left: 1.5rem !important;
+	padding-left: 1.5rem !important;
 }
 
 .pr-2 {
-  padding-right: 0.5rem !important;
+	padding-right: 0.5rem !important;
 }
 
 .pr-4 {
-  padding-right: 1.5rem !important;
+	padding-right: 1.5rem !important;
 }
 
 .pt-0 {
-  padding-top: 0 !important;
+	padding-top: 0 !important;
 }
 
 /* =========================================
@@ -295,15 +357,15 @@ h6 {
    ========================================= */
 
 .h-0 {
-  height: 0 !important;
+	height: 0 !important;
 }
 
 .w-100 {
-  width: 100% !important;
+	width: 100% !important;
 }
 
 .w-300 {
-  width: 300px !important;
+	width: 300px !important;
 }
 
 /* =========================================
@@ -311,25 +373,25 @@ h6 {
    ========================================= */
 
 .text-center {
-  text-align: center !important;
+	text-align: center !important;
 }
 
 .text-nowrap {
-  white-space: nowrap !important;
+	white-space: nowrap !important;
 }
 
 .text-truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .text-wrap {
-  white-space: normal !important;
+	white-space: normal !important;
 }
 
 .text-warning {
-  color: #ffc107 !important;
+	color: #ffc107 !important;
 }
 
 /* =========================================
@@ -337,28 +399,28 @@ h6 {
    ========================================= */
 
 .text-align {
-  text-align: inherit;
+	text-align: inherit;
 }
 
 .text-decoration {
-  text-decoration: inherit;
+	text-decoration: inherit;
 }
 
 .text-overflow {
-  overflow: hidden;
-  text-overflow: ellipsis;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .text-precise {
-  text-align: justify;
+	text-align: justify;
 }
 
 .text-val {
-  vertical-align: middle;
+	vertical-align: middle;
 }
 
 .text-transform {
-  text-transform: inherit;
+	text-transform: inherit;
 }
 
 /* =========================================
@@ -366,23 +428,23 @@ h6 {
    ========================================= */
 
 .position-static {
-  position: static !important;
+	position: static !important;
 }
 
 .position-relative {
-  position: relative !important;
+	position: relative !important;
 }
 
 .position-absolute {
-  position: absolute !important;
+	position: absolute !important;
 }
 
 .position-fixed {
-  position: fixed !important;
+	position: fixed !important;
 }
 
 .position-sticky {
-  position: sticky !important;
+	position: sticky !important;
 }
 
 /* =========================================
@@ -390,13 +452,13 @@ h6 {
    ========================================= */
 
 .scroll-x {
-  overflow-x: auto;
-  overflow-y: hidden;
+	overflow-x: auto;
+	overflow-y: hidden;
 }
 
 .scroll-y {
-  overflow-y: auto;
-  overflow-x: hidden;
+	overflow-y: auto;
+	overflow-x: hidden;
 }
 
 /* =========================================
@@ -404,45 +466,45 @@ h6 {
    ========================================= */
 
 h1 {
-  font-size: 2.5rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 0.5rem !important;
+	font-size: 2.5rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	margin-bottom: 0.5rem !important;
 }
 
 h2 {
-  font-size: 2rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 0.5rem !important;
+	font-size: 2rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	margin-bottom: 0.5rem !important;
 }
 
 h3 {
-  font-size: 1.75rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 0.5rem !important;
+	font-size: 1.75rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	margin-bottom: 0.5rem !important;
 }
 
 h4 {
-  font-size: 1.5rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 0.5rem !important;
+	font-size: 1.5rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	margin-bottom: 0.5rem !important;
 }
 
 h5 {
-  font-size: 1.25rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 0.5rem !important;
+	font-size: 1.25rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	margin-bottom: 0.5rem !important;
 }
 
 h6 {
-  font-size: 1rem !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  margin-bottom: 0.5rem !important;
+	font-size: 1rem !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	margin-bottom: 0.5rem !important;
 }
 
 /* =========================================
@@ -450,25 +512,25 @@ h6 {
    ========================================= */
 
 .gap-0 {
-  gap: 0 !important;
+	gap: 0 !important;
 }
 
 .gap-1 {
-  gap: 0.25rem !important;
+	gap: 0.25rem !important;
 }
 
 .gap-2 {
-  gap: 0.5rem !important;
+	gap: 0.5rem !important;
 }
 
 .gap-3 {
-  gap: 1rem !important;
+	gap: 1rem !important;
 }
 
 .gap-4 {
-  gap: 1.5rem !important;
+	gap: 1.5rem !important;
 }
 
 .gap-5 {
-  gap: 3rem !important;
+	gap: 3rem !important;
 }

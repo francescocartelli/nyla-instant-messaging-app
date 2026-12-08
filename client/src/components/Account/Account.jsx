@@ -3,6 +3,7 @@ import { Check2, EnvelopeFill, EyeFill, EyeSlashFill, Hourglass, Lock, LockFill,
 
 import { Text, TextVal } from '@/components/Commons/Inputs'
 import { StatusLayout } from '@/components/Commons/Layout'
+import { GhostButton } from '@/components/Commons/Buttons'
 
 import { GoogleColored } from '@/components/Icons'
 
@@ -65,7 +66,7 @@ function GoogleSignInLink({ className, ...props }) {
 }
 
 function EmailInput(props) {
-    return <Text autoComplete="new-password"  placeholder="Username or email..." left={<PersonFill className="fore-2 size-1" />} {...props}/>
+    return <Text autoComplete="new-password" placeholder="Username or email..." left={<PersonFill className="fore-2 size-1" />} {...props} />
 }
 
 function PasswordInput(props) {
@@ -73,11 +74,15 @@ function PasswordInput(props) {
 
     const passwordType = useMemo(() => isShowPassword ? "text" : "password", [isShowPassword])
 
-    return <Text autoComplete="new-password" type={passwordType} placeholder="Password..."  left={<LockFill className="fore-2 size-1" />}
-    right={isShowPassword ?
-        <EyeFill className="fore-2-btn size-1" onClick={() => setShowPassword(false)} /> :
-        <EyeSlashFill className="fore-2-btn size-1" onClick={() => setShowPassword(true)} />
-    } {...props}/>
+    return <Text autoComplete="new-password" type={passwordType} placeholder="Password..." left={<LockFill className="fore-2 size-1" />}
+        right={isShowPassword
+            ? <GhostButton type='button' aria-label='Show password' onClick={() => setShowPassword(false)}>
+                <EyeFill />
+            </GhostButton>
+            : <GhostButton type='button' aria-label='Hide password' onClick={() => setShowPassword(true)} >
+                <EyeSlashFill />
+            </GhostButton>
+        } {...props} />
 }
 
 export { EmailRegistration, GoogleSignInLink, PasswordRegistration, RepeatPassword, UsernameRegistration, EmailInput, PasswordInput }

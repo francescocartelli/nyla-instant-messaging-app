@@ -5,8 +5,8 @@
     gap: 0.5em;
     width: 100%;
     border-radius: 0.5em;
-    background-color: #161A1F;
-    border: 1px solid #2A2F35;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
     padding: 0.5em;
 }
 
@@ -18,7 +18,7 @@
 
 .input-wrap input {
     width: 100%;
-    color: #ffffff;
+    color: var(--text-primary);
     background-color: transparent;
     border: 0;
     box-sizing: border-box;
@@ -30,7 +30,7 @@
 }
 
 .input-wrap:focus-within {
-    outline: 1px solid #50555a;
+    outline: 1px solid var(--color-border-highlight);
     outline-offset: -1px;
 }
 
@@ -49,7 +49,7 @@
 
 .input-wrap input::placeholder {
     font-style: oblique;
-    color: #717A85;
+    color: var(--text-secondary);
 }
 
 .text-val {
@@ -70,9 +70,9 @@
 }
 
 .message-wrapper-text span {
-    color: #ffffff !important;
+    color: var(--text-primary) !important;
 }
 
 .message-wrapper-text span b {
-    color: #717A85 !important;
+    color: var(--text-secondary) !important;
 }

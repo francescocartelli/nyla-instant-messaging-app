@@ -14,7 +14,7 @@ import userAPI from '@/api/userAPI'
 
 function UserInChat({ user, onAdd, onRemove, isSelf, isSelected }) {
     return <UserCard user={user} badges={<UserBadges isSelf={isSelf} isAdmin={isSelf || user.isAdmin} />}>
-        <div className={`d-flex flex-grow-1 justify-content-end ga˚p-2 align-items-center more-options`}>
+        <div className={`d-flex flex-grow-1 justify-content-end ga˚p-2 align-items-center`}>
             {!isSelf && <>{
                 isSelected ? <Button key="remove" onClick={() => onRemove()}><XCircle className="fore-danger size-1" /></Button> :
                     <Button key="add" onClick={() => onAdd()}> <Check2Square className="fore-success size-1" /></Button>}

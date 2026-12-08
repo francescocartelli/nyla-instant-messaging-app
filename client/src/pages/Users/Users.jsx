@@ -33,7 +33,7 @@ function UsersSearchPage({ user }) {
             <div className="d-flex flex-grow-1 justify-content-end gap-2">
                 {user.id === u.id ?
                     <div className="card-2"><p className="fore-2 m-0">You</p></div> :
-                    <Button disabled={redirectStatus.isLoading} onClick={() => onClickOpenChat(u)}>open chat <Chat className="size-2 fore-2-btn" /></Button>}
+                    <Button aria-label={`Open ${user.username} chat`} disabled={redirectStatus.isLoading} onClick={() => onClickOpenChat(u)}>open <Chat className="size-1" /></Button>}
             </div>
         </UserCard>} />
     </div>

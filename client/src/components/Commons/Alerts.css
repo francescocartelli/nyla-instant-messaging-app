@@ -1,5 +1,5 @@
 .alert-icon {
-    color: #ffffff;
+    color: var(--text-primary);
     animation: rotate 5s linear infinite;
     align-self: center;
     justify-self: center;

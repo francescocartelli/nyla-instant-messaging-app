@@ -1,6 +1,8 @@
 import { useMemo, useState, useCallback } from 'react'
 import { BugFill, Hourglass, PencilFill, Reply, TrashFill } from 'react-bootstrap-icons'
 
+
+import { GhostButton } from '@/components/Commons/Buttons'
 import { ShowMoreLayout } from '@/components/Commons/Layout'
 import { RTViewer } from '@/components/SEditor'
 
@@ -74,13 +76,21 @@ export default function MessageCard({ message, onUpdate, onDelete, onReplyTo }) 
                     {message.isPending && <Hourglass className="fore-2" />}
                     {!message.isPending && !message.isError && !isEdit && <ShowMoreLayout>
                         <TimedPortal threshold={maxTimeThreshold}>
-                            <PencilFill className="fore-2-btn" onClick={() => setEdit(true)} />
+                            <GhostButton onClick={() => setEdit(true)}>
+                                <PencilFill className='fs-80' />
+                            </GhostButton>
                         </TimedPortal>
-                        <TrashFill className="fore-2-btn" onClick={onDelete} />
-                        <Reply className="fore-2" onClick={() => onReplyTo(message)} />
+                        <GhostButton onClick={onDelete}>
+                            <TrashFill className='fs-80' />
+                        </GhostButton>
+                        <GhostButton onClick={() => onReplyTo(message)}>
+                            <Reply className='fs-80' />
+                        </GhostButton>
                     </ShowMoreLayout>}
                 </> : <ShowMoreLayout>
-                    <Reply className="fore-2" onClick={() => onReplyTo(message)} />
+                    <GhostButton onClick={() => onReplyTo(message)}>
+                        <Reply className="fs-80" />
+                    </GhostButton>
                 </ShowMoreLayout>}
             </div>}
         </div>

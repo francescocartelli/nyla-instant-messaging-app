@@ -1,13 +1,12 @@
 .push-wrapper {
     position: absolute;
     margin-top: 0.5em;
-    z-index: 200;
-    left: 0;
-    top: 0;
-    right: 0;
+    z-index: 1000;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 0.5em;
+    height: 0;
 }
 
 .push-text {
@@ -20,5 +19,5 @@
 }
 
 .box-glow {
-    box-shadow: 0px 0px 6px 0px #51575f;
+    box-shadow: var(--shadow-first);
 }

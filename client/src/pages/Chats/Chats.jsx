@@ -47,9 +47,9 @@ function ChatsPage() {
         <div className="d-flex flex-column gap-3 align-self-stretch flex-grow-1" style={{ position: 'relative' }}>
             <div className="d-flex flex-row gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
                 <div className={`flex-row gap-2 ${selectedOption ? "hide-small" : "d-flex"}`}>
-                    <Button onClick={() => toggleOptions("group")}><PlusCircleFill className="fore-2-btn size-1" /></Button>
-                    <Button onClick={() => toggleOptions("order")} disabled={chats.length < 2}><ArrowDownUp className="fore-2 size-1" /></Button>
-                    <Button onClick={() => toggleOptions("filter")} disabled={chats.length < 2}><Funnel className="fore-2 size-1" /></Button>
+                    <Button aria-label={`${selectedOption === 'group' ? 'Hide' : 'Show'} the create new chat options`} onClick={() => toggleOptions("group")}><PlusCircleFill className="size-1" /></Button>
+                    <Button aria-label={`${selectedOption === 'order' ? 'Hide' : 'Show'} the chats sorting options`} onClick={() => toggleOptions("order")} disabled={chats.length < 2}><ArrowDownUp className="size-1" /></Button>
+                    <Button aria-label={`${selectedOption === 'filter' ? 'Hide' : 'Show'} the chats filtering options`} onClick={() => toggleOptions("filter")} disabled={chats.length < 2}><Funnel className="size-1" /></Button>
                 </div>
                 <div className="flex-grow-1"></div>
                 <OptionsLayout option={selectedOption} options={{
@@ -57,7 +57,7 @@ function ChatsPage() {
                     order: <OrderOption isAsc={isAsc} setAsc={setAsc} disabled={chatsStatus.isLoading} />,
                     filter: <FilterOption isGroup={isGroup} setGroup={setGroup} onReset={() => setChatsPage(1)} disabled={chatsStatus.isLoading} />
                 }} />
-                {selectedOption && <Button onClick={() => setSelectedOption(null)}><XCircleFill className="fore-2 size-1" /></Button>}
+                {selectedOption && <Button aria-label='Close chats options' onClick={() => setSelectedOption(null)}><XCircleFill className="size-1" /></Button>}
             </div>
             <div className="d-flex flex-column gap-3 flex-grow-1">
                 <StatusLayout status={chatsStatus}

@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
 import { CheckCircle, ChevronUp, ExclamationCircle } from 'react-bootstrap-icons'
 
+import { GhostButton } from '@/components/commons/Buttons'
+
 import './Inputs.css'
 
 function Text({ left, right, className = "", ...props }) {
@@ -25,7 +27,9 @@ function TextVal({ isInvalid, value, message, ...props }) {
                 <CheckCircle className='fore-success size-1' />}</>} />
         {isInvalid && message && value && isMessageVisible && <div className='d-flex flex-row align-items-center card-1 message-wrapper'>
             <div className='d-flex flex-column flex-grow-1 message-wrapper-text'>{message}</div>
-            <ChevronUp className='size-1 fore-2-btn' onClick={() => setMessageVisible(false)} />
+            <GhostButton aria-label='Hide suggestion' onClick={() => setMessageVisible(false)} >
+                <ChevronUp />
+            </GhostButton>
         </div>}
     </div>
 }
