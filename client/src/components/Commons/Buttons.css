@@ -8,28 +8,40 @@
     font-weight: 600;
     font-size: 0.9rem;
     background-color: var(--color-surface);
-    border-radius: 0.5em;
+    border-radius: var(--border-radius-3);
     padding: 0.5em;
     color: var(--text-secondary);
     border: 1px solid var(--color-border);
     transition: 0.2s linear;
-    text-wrap: nowrap;
+    white-space: nowrap;
     min-height: 3.25rem;
     min-width: 3.25rem;
     flex-shrink: 0;
+    cursor: pointer;
 }
 
-.button-wrap:hover {
+.button-wrap:not(:disabled):not(.active):hover {
     background-color: var(--color-surface-hover);
-    border: 1px solid var(--color-border-hover);
+    border-color: var(--color-border-hover);
     color: var(--text-secondary-hover);
-    transition: 0.2s linear;
     text-decoration: none;
 }
 
+.button-wrap:is(.active, [aria-pressed="true"]),
+.button-wrap:is(.active, [aria-pressed="true"]):hover {
+    background-color: var(--color-surface-active);
+    border-color: var(--color-border-active);
+    color: var(--text-primary);
+}
+
+.button-wrap:focus-visible {
+    outline: 2px solid var(--color-border-hover);
+    outline-offset: 2px;
+}
+
 .button-wrap:disabled {
-    opacity: 50%;
-    transition: 0.2s linear;
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .ghost-button {
@@ -39,17 +51,28 @@
     align-items: center;
     font-size: 1.5rem;
     background-color: transparent;
-    padding: 0px;
+    padding: 0;
     color: var(--text-secondary);
     border: none;
     transition: 0.2s linear;
+    cursor: pointer;
 }
 
-.ghost-button:hover {
+.ghost-button:not(:disabled):hover {
     color: var(--text-secondary-hover);
 }
 
+.ghost-button:not(:disabled):active {
+    color: var(--text-primary);
+}
+
+.ghost-button:focus-visible {
+    outline: 2px solid var(--color-border-hover);
+    outline-offset: 2px;
+    border-radius: var(--border-radius-3);
+}
+
 .ghost-button:disabled {
-    opacity: 50%;
-    transition: 0.2s linear;
+    opacity: 0.5;
+    cursor: not-allowed;
 }

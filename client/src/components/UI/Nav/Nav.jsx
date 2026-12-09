@@ -57,7 +57,7 @@ function AccountNavItem({ logout, onClickDefaultNavItems, username }) {
                         <span className="fore-2">{username}</span>
                         {isAccountMenuVisible ? <ChevronUp /> : <ChevronDown />}
                     </button>
-                    {<ul role='menu' className={`position-absolute-large card-2 nav-item-options gap-2 no-ul-style ${isAccountMenuVisible ? 'hide-large' : 'show-small'}`}>
+                    {<ul role='menu' className={`position-absolute-large nav-item-options gap-2 no-ul-style ${isAccountMenuVisible ? 'hide-large' : 'show-small'}`}>
                         <NavItem to='/settings'
                             onClick={onClickDefaultNavItems}
                             defaultChildren={<><Gear /><span >Settings</span></>}
@@ -92,7 +92,7 @@ function Nav({ isWaitingUser, user, setUser, onLogout }) {
         ev.stopPropagation()
     }
 
-    return <nav className="d-flex flex-column align-items-center navbar-position back-2 b-bottom" style={{ zIndex: 110 }}>
+    return <nav className="nav b-bottom" style={{ zIndex: 110 }}>
         <div className="d-flex flex-column justify-content-center align-items-stretch gap-2 max-w-body-container adaptive-p" >
             <ul role='menubar' className="show-small flex-row justify-content-between align-items-center no-ul-style">
                 <NavItem to="/" exactPath={true} className="pt-0 pb-0" onClick={onClickDefaultNavItems}>

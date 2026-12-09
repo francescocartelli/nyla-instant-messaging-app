@@ -22,22 +22,29 @@
     border: none;
     gap: 0.5em;
     min-height: 2.5rem;
-    transition: 0.2s;
+    transition: 0.2s linear;
+    cursor: pointer;
 }
 
-.tabs-layout .tab:hover {
+.tabs-layout .tab:not(:disabled):not(.active):hover {
     background-color: var(--color-surface-hover);
     color: var(--text-secondary-hover);
 }
 
-.tabs-layout .tab.active,
-.tab.active:hover {
+.tabs-layout .tab:is(.active, [aria-selected="true"]),
+.tabs-layout .tab:is(.active, [aria-selected="true"]):hover {
     background-color: var(--color-surface);
     color: var(--text-primary);
 }
 
+.tabs-layout .tab:focus-visible {
+    outline: 2px solid var(--color-border-hover);
+    outline-offset: -2px;
+}
+
 .tabs-layout .tab:disabled {
     opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .pages-control {
@@ -47,11 +54,9 @@
     height: fit-content;
 }
 
-.pages-control p {
-    width: 2em;
-    padding: 0.25em;
+.pages-control span {
+    width: 2rem;
     text-align: center;
-    margin: 0;
 }
 
 .pages-control .actual {

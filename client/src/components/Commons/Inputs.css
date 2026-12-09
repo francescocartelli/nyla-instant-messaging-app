@@ -4,10 +4,30 @@
     align-items: center;
     gap: 0.5em;
     width: 100%;
-    border-radius: 0.5em;
+    border-radius: var(--border-radius-3);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     padding: 0.5em;
+    transition: 0.2s linear;
+}
+
+.input-wrap:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+    color: var(--text-secondary-hover);
+    text-decoration: none;
+}
+
+.input-wrap:focus-within,
+.input-wrap:focus-within:hover {
+    background-color: var(--color-surface-active);
+    border-color: var(--color-border-active);
+    color: var(--text-primary);
+}
+
+.input-wrap:has(input:focus-visible) {
+    outline: 2px solid var(--color-border-hover);
+    outline-offset: 2px;
 }
 
 @media only screen and (max-width: 600px) {
@@ -29,21 +49,12 @@
     appearance: none;
 }
 
-.input-wrap:focus-within {
-    outline: 1px solid var(--color-border-highlight);
-    outline-offset: -1px;
-}
-
 .input-wrap:has(input:disabled) {
-    opacity: 50%;
-    transition: 0.2s linear;
+    opacity: 0.5;
 }
 
 .input-wrap input:focus {
     border: 0;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
     box-shadow: none;
 }
 
@@ -58,7 +69,7 @@
 
 .message-wrapper {
     position: absolute;
-    border-radius: 0 0 0.5em 0.5em !important;
+    border-radius: 0 0 var(--border-radius-3) var(--border-radius-3) !important;
     padding-top: 0.2em;
     padding-bottom: 0.2em;
     z-index: 100;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowDownUp, Funnel, PlusCircleFill, XCircleFill } from 'react-bootstrap-icons'
 
 import { useRelativeDateTime, useStatus } from '@/hooks'
@@ -43,13 +43,17 @@ function ChatsPage() {
 
     const toggleOptions = useCallback(option => setSelectedOption(selectedOption === option ? null : option), [selectedOption])
 
+    const isGroupOption = useMemo(() => selectedOption === 'group', [selectedOption])
+    const isOrderOption = useMemo(() => selectedOption === 'order', [selectedOption])
+    const isFilterOption = useMemo(() => selectedOption === 'filter', [selectedOption])
+
     return <div className="d-flex flex-column gap-3 mt-2 mb-2 align-self-stretch flex-grow-1">
         <div className="d-flex flex-column gap-3 align-self-stretch flex-grow-1" style={{ position: 'relative' }}>
             <div className="d-flex flex-row gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
                 <div className={`flex-row gap-2 ${selectedOption ? "hide-small" : "d-flex"}`}>
-                    <Button aria-label={`${selectedOption === 'group' ? 'Hide' : 'Show'} the create new chat options`} onClick={() => toggleOptions("group")}><PlusCircleFill className="size-1" /></Button>
-                    <Button aria-label={`${selectedOption === 'order' ? 'Hide' : 'Show'} the chats sorting options`} onClick={() => toggleOptions("order")} disabled={chats.length < 2}><ArrowDownUp className="size-1" /></Button>
-                    <Button aria-label={`${selectedOption === 'filter' ? 'Hide' : 'Show'} the chats filtering options`} onClick={() => toggleOptions("filter")} disabled={chats.length < 2}><Funnel className="size-1" /></Button>
+                    <Button active={isGroupOption} aria-label={`${isGroupOption ? 'Hide' : 'Show'} the create new chat options`} onClick={() => toggleOptions("group")}><PlusCircleFill className="size-1" /></Button>
+                    <Button active={isOrderOption} aria-label={`${isOrderOption ? 'Hide' : 'Show'} the chats sorting options`} onClick={() => toggleOptions("order")} disabled={chats.length < 2}><ArrowDownUp className="size-1" /></Button>
+                    <Button active={isFilterOption} aria-label={`${isFilterOption ? 'Hide' : 'Show'} the chats filtering options`} onClick={() => toggleOptions("filter")} disabled={chats.length < 2}><Funnel className="size-1" /></Button>
                 </div>
                 <div className="flex-grow-1"></div>
                 <OptionsLayout option={selectedOption} options={{

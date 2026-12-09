@@ -1,0 +1,54 @@
+.users-list {
+    overflow: auto;
+    position: relative;
+}
+
+.user-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5em;
+    min-height: 4rem;
+    max-height: 4rem;
+}
+
+.user-card:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.user-card:nth-child(2n+1) {
+    background-color: transparent;
+}
+
+.user-card:nth-child(2n) {
+    background-color: var(--color-neutral-3);
+}
+
+.user-card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    height: 3rem;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+.user-card.empty:nth-child(2n+1) {
+    background-color: transparent;
+}
+
+.user-card.empty:nth-child(2n) {
+    background-color: var(--color-neutral-4);
+}
+
+.no-user-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

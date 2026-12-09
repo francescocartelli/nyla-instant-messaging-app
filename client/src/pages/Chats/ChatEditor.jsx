@@ -119,7 +119,7 @@ function ChatEditor({ user, chat, setChat, users, areUsersLoading, setUsers, clo
 
     const isAdvanceSettingVisible = useMemo(() => isAdmin || !chat.isGroup, [isAdmin, chat])
 
-    return <div className="d-flex flex-column flex-grow-1 gap-3 mb-1">
+    return <div className="d-flex flex-column flex-grow-1 gap-5 mb-1">
         <ExistingChatBasicSettings chat={chat} setChat={setChat} isAdmin={isAdmin} close={close} />
         {areUsersLoading ? <LoadingAlert /> : <>
             {chat.isGroup && <ExistingChatUsersManager user={user} users={users} isAdmin={isAdmin}

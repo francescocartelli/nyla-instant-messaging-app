@@ -5,7 +5,6 @@ import './App.css'
 
 import '@/styles/style.css'
 import '@/styles/colors.css'
-import '@/styles/editor.css'
 
 import { AuthWall } from '@/components/Commons/AuthWalls'
 import { IsLogged, IsNotLogged } from '@/components/Commons/Barriers'

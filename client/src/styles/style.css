@@ -1,14 +1,14 @@
 .card-1 {
     background-color: var(--color-bg-subtle);
     border: 1px solid var(--color-border);
-    border-radius: 0.5em;
+    border-radius: var(--border-radius-3);
     padding: 0.5em;
 }
 
 .card-2 {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 0.5em;
+    border-radius: var(--border-radius-3);
     padding: 0.5em;
 }
 
@@ -80,7 +80,7 @@
     text-align: center;
     line-height: 1.4em;
     background-color: var(--color-primary);
-    border-radius: 0.8em;
+    border-radius: var(--border-radius-4);
 }
 
 .crd-icon-30 {
@@ -92,7 +92,7 @@
     text-align: center;
     line-height: 3em;
     background-color: var(--color-primary);
-    border-radius: 1.5em;
+    border-radius: var(--border-radius-6);
 }
 
 .hide-small {
@@ -158,7 +158,7 @@
 
 .message-card-tag {
     padding: 0.1rem 0.25rem;
-    border-radius: 0.25rem;
+    border-radius: var(--border-radius-2);
     margin-top: -0.1rem;
     margin-bottom: -0.1rem;
 }
@@ -169,30 +169,30 @@
 
 .skeleton-text-precise {
     width: fit-content;
-    border-radius: 0.4em;
+    border-radius: var(--border-radius-3);
 }
 
 .skeleton-text {
     width: 100%;
-    border-radius: 0.4em;
+    border-radius: var(--border-radius-3);
 }
 
 .skeleton-icon-round-2 {
     min-width: 2em;
     min-height: 2em;
-    border-radius: 1em;
+    border-radius: var(--border-radius-5);
 }
 
 .skeleton-icon-round-3 {
     min-width: 3em;
     min-height: 3em;
-    border-radius: 1.5em;
+    border-radius: var(--border-radius-6);
 }
 
 .skeleton-icon-squared-2 {
     min-width: 2em;
     min-height: 2em;
-    border-radius: 0.4em;
+    border-radius: var(--border-radius-3);
 }
 
 .ellipsis {

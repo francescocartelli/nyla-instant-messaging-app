@@ -2,11 +2,12 @@
     position: relative;
     width: 100%;
     height: fit-content;
-    padding: 0.5rem;
-    border-radius: 0.5em;
+    padding: var(--border-radius-3);
+    border-radius: var(--border-radius-3);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     min-width: 0;
+    min-height: 3.5rem;
 }
 
 .toolbar-wrapper {
@@ -17,7 +18,7 @@
     width: 100%;
     gap: 0.25rem;
     z-index: 100;
-    overflow-x: scroll;
+    overflow-x: auto;
     margin-bottom: 1rem;
     height: 100%;
 }
@@ -38,8 +39,8 @@
 }
 
 .editor-overlay {
-    overflow: scroll;
-    max-height: 200px;
+    overflow: auto;
+    max-height: 15rem;
 }
 
 .editor-button {
@@ -50,9 +51,9 @@
     border: 1px solid var(--color-border);
     background-color: transparent;
     color: var(--text-secondary);
-    border-radius: 1rem;
-    max-width: 2rem;
-    max-height: 2rem;
+    border-radius: var(--border-radius-4);
+    max-width: var(--spacing-7);
+    max-height: var(--spacing-7);
     aspect-ratio: 1;
     transition: 0.2s;
 }

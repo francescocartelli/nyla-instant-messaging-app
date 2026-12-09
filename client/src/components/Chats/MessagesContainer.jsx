@@ -5,13 +5,14 @@ import { Button } from '@/components/Commons/Buttons'
 import { StatusLayout } from '@/components/Commons/Layout'
 import { InformationBox, SomethingWentWrong } from '@/components/Commons/Misc'
 
-
 import MessageCard from './MessageCard'
 import MessageEditor from './MessageEditor'
 import NewMessagesBadge from './NewMessagesBadge'
 import ReplyToEditor from './ReplyToEditor'
 import SkeletonMessages from './SkeletonMessages'
 import useMessagesContainer from './useMessagesContainer'
+
+import './MessagesContainer.css'
 
 function Messages({ messages, onUpdateMessage, onDeleteMessage, onReplyTo }) {
     return <>
@@ -73,7 +74,7 @@ function MessagesContainer({
         <div style={{ position: 'sticky', bottom: '1rem', zIndex: 100 }}>
             {newMessagesNumber > 0 && <NewMessagesBadge onClick={onNewMessagesBadgeClick} count={newMessagesNumber} />}
             {replyTo && <ReplyToEditor replyTo={replyTo} clearReplyTo={clearReplyTo} />}
-            <div className="d-flex flex-row gap-2 align-items-center card-1">
+            <div className="message-editor-wrapper">
                 <MessageEditor replyTo={replyTo} clearReplyTo={clearReplyTo} onSendMessage={onSendMessage} isDisabled={!messagesStatus.isReady} />
             </div>
         </div>

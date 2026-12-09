@@ -8,6 +8,8 @@ import { StatusLayout } from '@/components/Commons/Layout'
 
 import { useDebounce, useRange, useStatus } from '@/hooks'
 
+import './Users.css'
+
 function EmptyUserList() {
     return <div className="card-1 d-flex flex-row justify-content-center align-items-center gap-2">
         <Person className="size-2 fore-2" />
@@ -15,9 +17,15 @@ function EmptyUserList() {
     </div>
 }
 
+function EmptyRow() {
+    return <div className="user-card empty">
+        <div className="crd-icon-30" style={{ opacity: 0 }}>_</div>
+    </div>
+}
+
 function UserCard({ user, badges, children }) {
-    return <div className="row-center card-1 align-items-center position-relative">
-        <div className="crd-icon-30 fore-2">{user.username.substring(0, 2)}</div>
+    return <div className="user-card">
+        <div className="user-card-icon">{user.username.substring(0, 2)}</div>
         <div className="d-flex flex-column">
             <span className="fs-110 fw-500">{user.username}</span>
             <span className="fore-2 fs-80"><i>{user.bio}</i></span>
@@ -28,7 +36,7 @@ function UserCard({ user, badges, children }) {
 }
 
 function UserCardSkeleton() {
-    return <div className="row-center card-1 align-items-center position-relative w-100">
+    return <div className="user-card w-100">
         <div className="crd-icon-30 fore-2 skeleton">_</div>
         <div className="d-flex flex-column gap-1 flex-grow-1">
             <span className="skeleton skeleton-text-precise">________________</span>
@@ -43,11 +51,17 @@ function UserCardSkeletons({ nItems }) {
     return items.map((_, i) => <UserCardSkeleton key={i} />)
 }
 
-function UserList({ users, status, onEmpty, onRenderItem }) {
-    return <div className="d-flex flex-column gap-3 flex-grow-1 scroll-y">
+function UserList({ users, status, onEmpty, length, onRenderItem, ...props }) {
+    const emptyRows = useRange(length, users.length)
+
+    return <div className="d-flex card-2 flex-column overflow-hidden p-0 users-list"{...props}>
         <StatusLayout status={status}
-            loading={<UserCardSkeletons nItems={10} />}
-            ready={users?.length > 0 ? users.map(u => onRenderItem(u)) : onEmpty()}
+            loading={<UserCardSkeletons nItems={length} />}
+            ready={<>
+                {users.length < 1 && <div className='card-1 no-user-card'>{onEmpty}</div>}
+                {users.map(u => onRenderItem(u))}
+                {emptyRows.map((i) => <EmptyRow key={i} />)}
+            </>}
             error={<div className="d-flex flex-grow-1 align-items-center justify-content-center m-2"><ErrorAlert /></div>}
         />
     </div>
@@ -80,7 +94,7 @@ function UsersSearchInput({ value, onChange, onSearch, onLoading, onReady, onErr
     </div>
 }
 
-function UsersSearchList({ onSearch, onRenderItem = () => { } }) {
+function UsersSearchList({ onSearch, onRenderItem = () => { }, userListProps }) {
     const [users, setUsers] = useState([])
     const [userSearch, setUserSearch] = useState("")
 
@@ -93,32 +107,35 @@ function UsersSearchList({ onSearch, onRenderItem = () => { } }) {
             onError={(err) => { console.log(err); userSearchStatusActions.setError() }} />
         <UserList users={users} status={userSearchStatus}
             onRenderItem={onRenderItem}
-            onEmpty={() => userSearch === "" ? <div className="card-1 d-flex flex-row justify-content-center align-items-center gap-2">
+            onEmpty={userSearch === "" ? <div className="d-flex flex-row justify-content-center align-items-center gap-2">
                 <Person className="size-2 fore-2" />
-                <p className="m-0 text-center fore-2"><i>Mathing users will appear here...</i></p>
+                <p className="fore-2"><i>Mathing users will appear here...</i></p>
             </div> :
-                <div className="card-1 d-flex flex-row justify-content-center align-items-center gap-2">
+                <div className="d-flex flex-row justify-content-center align-items-center gap-2">
                     <PersonXFill className="size-2 fore-2" />
                     <p className="m-0 text-center text-center fore-2"><i>No users found...</i></p>
                 </div>
-            } />
+            } {...userListProps} />
     </div>
 }
 
 function UsersManager({ isAdmin, renderUserInSearch, renderUserInChat, users, onSearch }) {
     const [isSearchVisible, setSearchVisible] = useState(false)
 
-    return <>
+    return <div className='d-flex flex-column align-items-stretch gap-3'>
         <div className="d-flex flex-row gap-2 card-1 align-items-center">
             <span className="fs-110 fw-500 flex-grow-1">Users in chat: {users?.length}</span>
             {isAdmin && <Button onClick={() => setSearchVisible(p => !p)}>{isSearchVisible ? "Show users" : "Add users"}</Button>}
         </div>
-        <div className="d-flex flex-grow-1" style={{ maxHeight: '20rem' }}>
-            {isSearchVisible ?
-                <UsersSearchList onSearch={onSearch} onRenderItem={renderUserInSearch} /> :
-                <UserList users={users} status={{ isReady: true }} onRenderItem={renderUserInChat} onEmpty={() => <EmptyUserList />} />}
-        </div>
-    </>
+        {isSearchVisible ?
+            <UsersSearchList onSearch={onSearch} onRenderItem={renderUserInSearch} userListProps={{
+                style: { maxHeight: '22rem' },
+                length: 6
+            }} />
+            : <UserList users={users} status={{ isReady: true }} onRenderItem={renderUserInChat} onEmpty={<EmptyUserList />}
+                style={{ maxHeight: '22rem' }}
+                length={6} />}
+    </div>
 }
 
 export { UserCard, UserCardSkeleton, UserList, UsersManager, UsersSearchInput, UsersSearchList }

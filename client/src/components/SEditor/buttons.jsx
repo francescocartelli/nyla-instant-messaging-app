@@ -4,6 +4,8 @@ import { Transforms } from 'slate'
 
 import { isBlockActive, isLinkActive, isMarkActive, toggleBlock, toggleLink, toggleMark } from './utils'
 
+import './editor.css'
+
 function MarkButton({ mark, children }) {
     const editor = useSlate()
     const onMouseDown = ev => { ev.preventDefault(); toggleMark(editor, mark) }

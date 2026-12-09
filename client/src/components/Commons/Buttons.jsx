@@ -2,8 +2,8 @@ import { Link } from 'react-router-dom'
 
 import './Buttons.css'
 
-function Button({className, children, ...props }) {
-    return <button className={`button-wrap ${className ? className : ""}`} {...props}>
+function Button({className, active, children, ...props }) {
+    return <button className={`button-wrap${active ? ' active' : ''}${className ? ` ${className}` : ""}`} {...props}>
         {children}
     </button>
 }

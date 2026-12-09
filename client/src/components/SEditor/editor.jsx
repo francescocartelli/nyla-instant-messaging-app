@@ -8,6 +8,8 @@ import { HEADING_ONE, HEADING_TWO, LINK, LIST_ITEM, ORDERED_LIST, UNORDERED_LIST
 import { BOLD, CODE, ITALIC, UNDERLINE } from './markTypes'
 import { withHtml } from './deserialize'
 
+import './editor.css'
+
 const initialValue = [{ type: 'paragraph', children: [{ text: '' }] }]
 
 function Leaf({ attributes, children, leaf }) {

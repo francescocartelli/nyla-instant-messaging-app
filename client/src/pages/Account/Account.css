@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   border: 1px solid var(--color-border);
-  border-radius: 2rem;
+  border-radius: var(--border-radius-7);
   padding: 0.5rem;
   background-color: transparent;
 }
