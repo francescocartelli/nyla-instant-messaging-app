@@ -1,11 +1,13 @@
-
 name: Server Tests
 
 on:
   push:
+    branches:
+      - '**'
     paths:
       - 'server-api/**'
-      - '.github/workflows/server-tests.yml'
+      - '.github/workflows/server-api-tests.yml'
+
   workflow_dispatch:
 
 jobs:
