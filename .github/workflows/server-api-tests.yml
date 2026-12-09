@@ -46,5 +46,7 @@ jobs:
         run: npm test --workspace=api-server
         env:
           NODE_ENV: test
+          LOG_LEVEL: debug
           DATABASE_URL: mongodb://127.0.0.1:27017
           DATABASE_NAME: messages_test
+          JWT_SECRET: test-only-secret-for-github-actions
