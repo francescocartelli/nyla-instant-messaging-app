@@ -1,9 +1,12 @@
-name: Server API Tests
+
+name: Server Tests
 
 on:
-  pull_request:
+  push:
     paths:
       - 'server-api/**'
+      - '.github/workflows/server-tests.yml'
+  workflow_dispatch:
 
 jobs:
   test:
