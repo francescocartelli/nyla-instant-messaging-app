@@ -24,10 +24,8 @@ describe('API server users tests', () => {
 		app = (await import('../app.ts')).default
 
 		const { connect: connectDb } = await import('../src/config/db.ts')
-		const { connect: connectMq } = await import('../src/config/mq.ts')
 
 		await connectDb(process.env.DATABASE_URL as string, process.env.DATABASE_NAME as string)
-		await connectMq(process.env.MQ_SERVER_URL as string)
 	})
 
 	afterAll(async () => {
@@ -38,10 +36,8 @@ describe('API server users tests', () => {
 		}
 
 		const { close: closeDb } = await import('../src/config/db.ts')
-		const { close: closeMq } = await import('../src/config/mq.ts')
 
 		await closeDb()
-		await closeMq()
 	})
 
 	test.each(moreUsersSignupRequests)('Signup: $title [$expected]', async ({ send, expected }) => {
