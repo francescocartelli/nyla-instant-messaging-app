@@ -35,30 +35,42 @@ export function DeleteAccountContainer({ onDelete, onDeleteSuccessful, accountDe
     } = useDeleteAccount(onDelete, onDeleteSuccessful, successMessage, errorMessage, accountDeletionTime)
 
     return <form className="d-flex flex-column gap-3">
-        <div className="d-flex flex-row gap-2 align-items-center">
-            <p className='fore-1 m-0'>
-                Deleting your account and all related resources is permanent and cannot be undone.
+        <div className="d-flex flex-row flex-wrap gap-3 align-items-center">
+            <p className="fore-1 fs-100 m-0 flex-grow-1">
+                Permanently remove your account and all associated resources.
+                This action cannot be undone.
             </p>
-            <div className='flex-grow-1'></div>
-            <Button disabled={isDeleting} onClick={() => setDeleting(true)}>Delete Account <PersonX className="fore-2 size-1" size='1.5em' /></Button>
+            <Button disabled={isDeleting} onClick={() => setDeleting(true)}>
+                Delete Account <PersonX className="fore-danger size-1" size="1.5em" />
+            </Button>
         </div>
         {isDeleting && <>
-            <div className='d-flex flex-column mb-1'>
-                <p className='fore-1 mb-0'>
-                    Please take a moment to review the consequences before continuing.
+            <div className="d-flex flex-column gap-2">
+                <div className="d-flex flex-row align-items-center gap-2">
+                    <ExclamationCircle className="fore-danger" size="1.5em" />
+                    <b className="fore-1 fs-100 fw-600">
+                        Confirm account deletion
+                    </b>
+                </div>
+                <p className="fore-1 fs-90 mb-0">
+                    This will permanently delete your account and all related resources.
                     Confirmation will unlock in {accountDeletionTime / 1000} seconds.
                 </p>
-                <b className='fore-1'>
-                    Are you sure you want to permanently delete your account?
+                <b className="fore-1 fs-90 fw-600">
+                    Are you sure you want to continue?
                 </b>
             </div>
-            <div className='d-flex flex-row w-100 gap-2'>
-                <Button className='flex-grow-1' disabled={!deleteStatus.isReady || isDeleteAccountDisabled} onClick={deleteAccount}>Ok <Check2Circle className='fore-danger' size='1.5em' /></Button>
-                <Button className='flex-grow-1' disabled={!deleteStatus.isReady} onClick={() => setDeleting(false)}>Cancel <X className='fore-2' size='1.5em' /></Button>
+            <div className="d-flex flex-row w-100 gap-2">
+                <Button className="flex-grow-1" disabled={!deleteStatus.isReady || isDeleteAccountDisabled} onClick={deleteAccount}>
+                    Delete permanently <Check2Circle className="fore-danger" size="1.5em" />
+                </Button>
+                <Button className="flex-grow-1" disabled={!deleteStatus.isReady} onClick={() => setDeleting(false)}>
+                    Cancel <X className="fore-2" size="1.5em" />
+                </Button>
             </div>
-            {deleteStatus.isLoading && <DeleteAlert icon={<Hourglass className='fore-2' size='2em' />}
-                title='Deleting account'
-                description='The operaction can take a while...' />}
+            {deleteStatus.isLoading && <DeleteAlert icon={<Hourglass className="fore-2" size="2em" />}
+                title="Deleting account"
+                description="This operation may take a while..." />}
             {message && <DeleteAlert {...message} />}
         </>}
     </form>

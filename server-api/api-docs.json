@@ -43,7 +43,7 @@
           {
             "name": "asc",
             "in": "query",
-            "description": "Get chats sorted by ascending order of last update..",
+            "description": "Get chats sorted by ascending order of last update.",
             "required": false,
             "schema": {
               "type": "boolean",

@@ -98,40 +98,42 @@ a {
 }
 
 @media (prefers-color-scheme: light) {
-    :root {
-        --color-primary: #dce1e6;
-        --color-secondary: #BD44D6;
+	:root {
+		--color-primary: #dce1e6;
+		--color-secondary: #BD44D6;
 
-        --color-success: #278ddb;
-        --color-danger: #e24d24;
-        --color-warning: #c37c7c80;
+		--color-success: #278ddb;
+		--color-danger: #e24d24;
+		--color-warning: #c37c7c80;
 
-        --color-bg: #e2e5e9;
-        --color-bg-subtle: #e9ecef;
+		--color-bg: #e2e5e9;
+		--color-bg-subtle: #e9ecef;
 
-        --color-surface: #f1f3f5;
-        --color-surface-hover: #e2e6eb;
-        --color-surface-active: #d8dee6;
+		--color-surface: #f1f3f5;
+		--color-surface-hover: #e2e6eb;
+		--color-surface-active: #d8dee6;
 
-        --color-border: #d3d8df;
-        --color-border-hover: #929ba6;
-        --color-border-active: #748294;
-        --color-border-highlight: #afb6c0;
-        --color-border-warning: #a2505080;
-        --color-border-secondary: #d779ea;
+		--color-border: #d3d8df;
+		--color-border-hover: #929ba6;
+		--color-border-active: #748294;
+		--color-border-highlight: #afb6c0;
+		--color-border-warning: #a2505080;
+		--color-border-secondary: #d779ea;
 
-        --text-primary: #171c22;
-        --text-primary-hover: #3c5b7f;
-        --text-secondary: #59636f;
-        --text-secondary-hover: rgb(136, 172, 220);
+		--text-primary: #171c22;
+		--text-primary-hover: #3c5b7f;
+		--text-secondary: #59636f;
+		--text-secondary-hover: rgb(136, 172, 220);
 
-        --color-neutral-1: hsl(200, 20%, 20%);
-        --color-neutral-2: hsl(200, 20%, 5%);
-        --color-neutral-3: #00000008;
-        --color-neutral-4: #00000003;
+		--color-neutral-1: hsl(200, 20%, 20%);
+		--color-neutral-2: hsl(200, 20%, 5%);
+		--color-neutral-3: #00000008;
+		--color-neutral-4: #00000003;
 
-        --shadow-first: 0px 0px 6px 0px #949fae;
-    }
+		--shadow-1:
+			0 4px 8px rgba(0, 0, 0, 0.06),
+			0 8px 24px rgba(0, 0, 0, 0.08);
+	}
 }
 
 @media (prefers-color-scheme: dark) {
@@ -167,7 +169,9 @@ a {
 		--color-neutral-3: #ffffff08;
 		--color-neutral-4: #ffffff03;
 
-		--shadow-first: 0px 0px 6px 0px #51575f;
+		--shadow-1:
+			0 4px 8px rgba(0, 0, 0, 0.3),
+			0 8px 24px rgba(0, 0, 0, 0.2);
 	}
 }
 

@@ -5,7 +5,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useRemoteValidation, useStatus, useValidation } from '@/hooks'
 
 import { Button } from '@/components/Commons/Buttons'
-import { StatusLayout, TabsLayout } from '@/components/Commons/Layout'
+import { StatusLayout } from '@/components/Commons/Layout'
+import { TabsLayout } from '@/components/Commons/TabsLayout'
 
 import { Logo } from '@/components/Icons'
 

@@ -1,15 +1,29 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ArrowDownUp, Funnel, PlusCircleFill, XCircleFill } from 'react-bootstrap-icons'
+import { ArrowDownUp, Funnel, PlusCircleFill, SortNumericDown, SortNumericUp, XCircleFill } from 'react-bootstrap-icons'
 
 import { useRelativeDateTime, useStatus } from '@/hooks'
 
-import { Button } from '@/components/Commons/Buttons'
-import { OptionsLayout, PagesControl, StatusLayout } from '@/components/Commons/Layout'
+import { Button, LinkButton } from '@/components/Commons/Buttons'
+import Dropdown from '@/components/Commons/Dropdown'
+import { OptionsLayout, StatusLayout } from '@/components/Commons/Layout'
 import { InformationBox, SomethingWentWrong } from '@/components/Commons/Misc'
+import { PagesControl } from '@/components/Commons/PagesControl'
+import { PeopleChat, PersonChat } from '@/components/Icons'
 
-import { ChatCard, ChatCardSketeleton, FilterOption, NewChatButton, OrderOption } from '@/components/Chats/Chats'
+import { ChatCard, ChatCardSketeleton } from '@/components/Chats/Chats'
 
 import chatAPI from '@/api/chatAPI'
+
+const chatsFilterDropdownOptions = [{
+    value: null,
+    label: 'All'
+}, {
+    value: true,
+    label: 'Group'
+}, {
+    value: false,
+    label: 'Direct'
+}]
 
 function ChatsPage() {
     const [chats, setChats] = useState([])
@@ -47,6 +61,13 @@ function ChatsPage() {
     const isOrderOption = useMemo(() => selectedOption === 'order', [selectedOption])
     const isFilterOption = useMemo(() => selectedOption === 'filter', [selectedOption])
 
+    const onChatsFilterChange = useCallback(value => {
+        setGroup(value)
+        setChatsPage(1)
+    }, [])
+
+
+
     return <div className="d-flex flex-column gap-3 mt-2 mb-2 align-self-stretch flex-grow-1">
         <div className="d-flex flex-column gap-3 align-self-stretch flex-grow-1" style={{ position: 'relative' }}>
             <div className="d-flex flex-row gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
@@ -57,9 +78,24 @@ function ChatsPage() {
                 </div>
                 <div className="flex-grow-1"></div>
                 <OptionsLayout option={selectedOption} options={{
-                    group: <NewChatButton />,
-                    order: <OrderOption isAsc={isAsc} setAsc={setAsc} disabled={chatsStatus.isLoading} />,
-                    filter: <FilterOption isGroup={isGroup} setGroup={setGroup} onReset={() => setChatsPage(1)} disabled={chatsStatus.isLoading} />
+                    group: <div className="d-flex flex-row gap-2">
+                        <LinkButton aria-label='Create new direct chat' to="/people">Direct<PersonChat className="size-1" /></LinkButton>
+                        <LinkButton aria-label='Create new group chat' to="/chats/new">Group<PeopleChat className="size-1" /></LinkButton>
+                    </div>,
+                    order: <div className="d-flex flex-row gap-2 align-items-center">
+                        <span className="fore-2 text-nowrap"><i>Sorted by date: <b>{isAsc ? "ascending" : "descending"}</b></i></span>
+                        <Button aria-label={`Sort in ${isAsc ? 'descending' : 'ascending'} order`} onClick={() => setAsc(p => !p)} disabled={chatsStatus.isLoading}>
+                            {isAsc
+                                ? <SortNumericUp className="size-1" />
+                                : <SortNumericDown className="size-1" />}
+                        </Button>
+                    </div>,
+                    filter: <div className="d-flex flex-row gap-2 align-items-center">
+                        <span className="fore-2 text-nowrap"><i>Filtered chats:</i></span>
+                        <div className="d-flex flex-row gap-2 align-items-center">
+                            <Dropdown value={isGroup} options={chatsFilterDropdownOptions} onChange={onChatsFilterChange} disabled={chatsStatus.isLoading} style={{ minWidth: '7rem' }} />
+                        </div>
+                    </div>
                 }} />
                 {selectedOption && <Button aria-label='Close chats options' onClick={() => setSelectedOption(null)}><XCircleFill className="size-1" /></Button>}
             </div>

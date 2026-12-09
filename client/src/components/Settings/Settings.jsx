@@ -11,11 +11,11 @@ function Title({ children }) {
 }
 
 function SectionTitle({ children }) {
-    return <h5 className="fore-2 mt-2 mb-2">{children}</h5>
+    return <h5 className="fore-2 fs-120 fw-600 m-0">{children}</h5>
 }
 
 function SettingSection({ title, children, footer }) {
-    return <div className='d-flex flex-column align-items-stretch gap-2'>
+    return <div className="d-flex flex-column align-items-stretch gap-3">
         <SectionTitle>{title}</SectionTitle>
         {children}
         <p className="fore-2 fs-80 m-0">{footer}</p>
@@ -50,17 +50,17 @@ function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onS
     const onEditClick = () => setEditing(true)
 
     return <form className="d-flex flex-row gap-2 align-items-center">
-        {setting}
-        <div className='flex-grow-1'></div>
+        <div className="flex-grow-1">
+            {setting}
+        </div>
         <StatusLayout status={submitStatus}
             loading={<Button disabled><Hourglass className="fore-2 size-1" /></Button>}
             ready={isEditing ? <>
-                <Button aria-label='Confirm edit' disabled={isInvalid || confirmDisabled} onClick={onSubmitClick}><Check2 className="fore-2 size-1" /></Button>
-                <Button aria-label='Cancel edit' onClick={onCancelClick}><XCircle className="fore-2 size-1" /></Button>
-            </> : <Button aria-label='Edit' onClick={onEditClick} disabled={editDisabled}><Pencil className="fore-2 size-1" /></Button>}
+                <Button aria-label="Confirm edit" disabled={isInvalid || confirmDisabled} onClick={onSubmitClick}><Check2 className="fore-2 size-1" /></Button>
+                <Button aria-label="Cancel edit" onClick={onCancelClick}><XCircle className="fore-2 size-1" /></Button>
+            </> : <Button aria-label="Edit" onClick={onEditClick} disabled={editDisabled}><Pencil className="fore-2 size-1" /></Button>}
         />
     </form>
 }
 
 export { SettingSection, SettingSubmitWrapper, Title }
-

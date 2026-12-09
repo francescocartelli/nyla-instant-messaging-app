@@ -104,8 +104,8 @@ function Nav({ isWaitingUser, user, setUser, onLogout }) {
             </ul>
             <ul role='menubar' className={`${isCollapsed ? "hide-small" : "d-flex"} flex-row-col-adaptive gap-3-adaptive no-ul-style`} onBlur={onBlur}>
                 <SepLine />
-                <NavItem to={"/"} exactPath={true} className="hide-small p-0" onClick={onClickDefaultNavItems}>
-                    <Logo className="size-1" /><span><b>nyla</b></span>
+                <NavItem to={"/"} exactPath={true} className="hide-small" onClick={onClickDefaultNavItems}>
+                    <Logo style={{ height: '1.5rem', width: '1.5rem' }} /><span><b>nyla</b></span>
                 </NavItem>
                 <IsLogged isWaitingUser={isWaitingUser} user={user}>
                     <NavItem to={"/chats"} onClick={onClickDefaultNavItems}

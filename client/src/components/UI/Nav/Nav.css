@@ -9,7 +9,7 @@
     right: 0;
     width: 100%;
     z-index: 100;
-    padding: 0.6rem;
+    padding: var(--border-radius-3);
     line-height: normal;
     background-color: var(--color-bg-subtle);
     min-height: 4rem;
@@ -35,25 +35,47 @@
     flex-direction: row;
     align-items: center;
     color: var(--text-secondary);
-    padding: 0.5em;
-    gap: 0.5em;
-    transition: 0.2s linear;
+    padding: var(--border-radius-3) var(--border-radius-5);
+    gap: var(--border-radius-3);
     text-decoration: none;
+    border: none;
+    border-radius: var(--border-radius-3);
+    cursor: pointer;
+    transition: .2s linear;
 }
 
-.nav-item:hover {
+.nav-item span {
+    color: var(--text-secondary) !important;
+    transition: .2s linear;
+}
+
+.nav-item:not(:disabled):not(.active):hover {
     color: var(--text-secondary-hover);
+}
+
+.nav-item:not(:disabled):not(.active):hover span {
+    color: var(--text-secondary-hover) !important;
 }
 
 .nav-item.active,
 .nav-item.active:hover {
-    color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.nav-item.active span {
+    color: var(--text-primary) !important;
 }
 
 .nav-item:focus-visible {
     outline: 2px solid var(--color-border-hover);
     outline-offset: 2px;
-    border-radius: var(--border-radius-3);
+    position: relative;
+    z-index: 1;
+}
+
+.nav-item:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 .nav-item span {
@@ -76,7 +98,7 @@
 }
 
 .gap-3-adaptive {
-    gap: 1em;
+    gap: 0.5em;
 }
 
 .nav-item-options {
@@ -84,7 +106,7 @@
     top: 4em;
     width: 100%;
     z-index: 100;
-    padding: 0.5em;
+    padding: var(--spacing-3);
     background-color: var(--color-bg-subtle);
     border-radius: var(--border-radius-5);
     border: 1px solid var(--color-border);

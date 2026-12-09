@@ -12,7 +12,11 @@
     padding: 0.5em;
     color: var(--text-secondary);
     border: 1px solid var(--color-border);
-    transition: 0.2s linear;
+    transition:
+        background-color 0.2s linear,
+        border-color 0.2s linear,
+        color 0.2s linear,
+        opacity 0.2s linear;
     white-space: nowrap;
     min-height: 3.25rem;
     min-width: 3.25rem;
@@ -54,7 +58,7 @@
     padding: 0;
     color: var(--text-secondary);
     border: none;
-    transition: 0.2s linear;
+    transition: color 0.2s linear;
     cursor: pointer;
 }
 

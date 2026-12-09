@@ -19,5 +19,5 @@
 }
 
 .box-glow {
-    box-shadow: var(--shadow-first);
+    box-shadow: var(--shadow-1);
 }

@@ -1,0 +1,115 @@
+.dropdown {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.dropdown-toggle {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius-3);
+    padding: 0.5em;
+    color: var(--text-secondary);
+    border: 1px solid var(--color-border);
+    transition: 0.2s linear;
+    white-space: nowrap;
+    min-height: 3.25rem;
+    min-width: 3.25rem;
+    cursor: pointer;
+}
+
+.dropdown-toggle:hover,
+.dropdown-toggle[aria-expanded="true"] {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+    color: var(--text-secondary-hover);
+}
+
+.dropdown-toggle:focus-visible {
+    outline: 2px solid var(--color-border-hover);
+    outline-offset: 2px;
+}
+
+.dropdown-toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dropdown-icon {
+    flex-shrink: 0;
+    transition: transform 0.2s linear;
+    font-size: 1.5rem;
+}
+
+.dropdown-icon.open {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + var(--border-radius-2));
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 100%;
+    width: max-content;
+    padding: var(--spacing-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-3);
+    z-index: 100;
+    box-shadow: var(--shadow-1);
+}
+
+.dropdown-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-3);
+    width: 100%;
+    padding: var(--spacing-3);
+    font-size: 0.9rem;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--border-radius-3);
+    cursor: pointer;
+    transition: 0.2s linear;
+    min-height: 3rem;
+    text-transform: uppercase;
+}
+
+.dropdown-item:not(:disabled):not(.active):hover {
+    background-color: var(--color-surface-hover);
+    color: var(--text-secondary-hover);
+}
+
+.dropdown-item.active {
+    background-color: var(--color-surface-active);
+    color: var(--text-primary);
+}
+
+.dropdown-item:focus-visible {
+    outline: 2px solid var(--color-border-hover);
+    outline-offset: -2px;
+}
+
+.dropdown-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.dropdown .button-text {
+    flex-grow: 1;
+    text-align: start;
+}

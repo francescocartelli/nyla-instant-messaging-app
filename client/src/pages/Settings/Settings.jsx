@@ -31,9 +31,13 @@ function SettingsPage({ user, setUser }) {
         navigate('/')
     }, redirectTime)
 
-    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-5 mt-4">
-        <Title>Profile Details</Title>
-        <p className="fore-1">Update your profile details to ensure accurate and up-to-date information are provided.</p>
+    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-4 mt-4">
+        <div className="d-flex flex-column gap-2 mb-2">
+            <Title>Profile Settings</Title>
+            <p className="fore-1 fs-100 m-0">
+                Manage your personal information, account credentials, and profile preferences.
+            </p>
+        </div>
         <SettingSection title='Bio' footer='Your personal bio will be visible to those viewing your profile informations.'>
             <SettingSubmitWrapper
                 {...bioValidation}
@@ -70,7 +74,7 @@ function SettingsPage({ user, setUser }) {
         <SettingSection title='Delete Account' footer='This action cannot be undone.'>
             <DeleteAccountContainer onDelete={userAPI.deleteUser} onDeleteSuccessful={onDeleteSuccessful} accountDeletionTime={accountDeletionTime} />
         </SettingSection>
-        <br/>
+        <br />
     </div>
 }
 

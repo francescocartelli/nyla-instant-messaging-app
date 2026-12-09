@@ -1,0 +1,24 @@
+.pages-control {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    height: fit-content;
+}
+
+.pages-control span {
+    width: 2rem;
+    text-align: center;
+}
+
+.pages-control .actual {
+    color: var(--text-primary);
+}
+
+.pages-control .right-b {
+    border-right: 1px solid var(--color-border);
+}
+
+.pages-control .sep {
+    width: 5px !important;
+    padding: 0;
+}
