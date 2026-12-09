@@ -1,3 +1,4 @@
+
 name: Server Tests
 
 on:
@@ -6,8 +7,9 @@ on:
       - '**'
     paths:
       - 'server-api/**'
+      - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/server-api-tests.yml'
-
   workflow_dispatch:
 
 jobs:
@@ -15,9 +17,16 @@ jobs:
     name: Run Server API Test Suite
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: server-api
+    services:
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout code
@@ -34,4 +43,8 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm test
+        run: npm test --workspace=api-server
+        env:
+          NODE_ENV: test
+          DATABASE_URL: mongodb://127.0.0.1:27017
+          DATABASE_NAME: messages_test
