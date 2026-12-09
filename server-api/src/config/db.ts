@@ -1,6 +1,9 @@
 import { Db, MongoClient, ObjectId } from 'mongodb'
 
-const defaultOptions = { useNewUrlParser: true, useUnifiedTopology: true, connectTimeoutMS: 5000, serverSelectionTimeoutMS: 5000 }
+const defaultOptions = {
+    connectTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 5000
+}
 
 let _db: Db
 let _client: MongoClient
