@@ -1,32 +1,39 @@
 {
-  "name": "nyla-instant-messaging-app",
-  "version": "1.0.0",
-  "description": "Root workspace configuration for managing shared dependencies",
-  "main": "index.js",
-  "scripts": {
-    "dev": "concurrently \"npm run dev -w client\" \"npm run dev -w server-ws\" \"npm run dev -w server-api\"",
-    "test": "concurrently \"npm run test -w server-api\"",
-    "build": "concurrently \"npm run build -w client\" \"npm run build -w server-ws\" \"npm run build -w server-api\"",
-    "start": "concurrently \"npm run start -w client\" \"npm run start -w server-ws\" \"npm run start -w server-api\""
-  },
-  "workspaces": [
-    "client",
-    "server-api",
-    "server-ws"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/francescocartelli/nyla-instant-messaging-app.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/francescocartelli/nyla-instant-messaging-app/issues"
-  },
-  "homepage": "https://github.com/francescocartelli/nyla-instant-messaging-app#readme",
-  "devDependencies": {
-    "concurrently": "^9.2.4"
-  }
+	"name": "nyla-instant-messaging-app",
+	"version": "1.0.0",
+	"description": "Root workspace configuration for managing shared dependencies",
+	"scripts": {
+		"dev": "concurrently \"npm run dev -w client\" \"npm run dev -w server-ws\" \"npm run dev -w server-api\"",
+		"dev:client": "npm run dev -w client",
+		"dev:server-api": "npm run dev -w server-api",
+		"dev:server-ws": "npm run dev -w server-ws",
+		"build": "concurrently \"npm run build:client\" \"npm run build:server-ws\" \"npm run build:server-api\"",
+		"build:server-api": "npm run build -w server-api",
+		"build:server-ws": "npm run build -w server-ws",
+		"start": "concurrently \"npm run start:client\" \"npm run start:server-ws\" \"npm run start:server-api\"",
+		"start:client": "npm run start -w client",
+		"start:server-api": "npm run start -w server-api",
+		"start:server-ws": "npm run start -w server-ws",
+		"test": "concurrently \"npm run test -w server-api\""
+	},
+	"workspaces": [
+		"client",
+		"server-api",
+		"server-ws"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/francescocartelli/nyla-instant-messaging-app.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"bugs": {
+		"url": "https://github.com/francescocartelli/nyla-instant-messaging-app/issues"
+	},
+	"homepage": "https://github.com/francescocartelli/nyla-instant-messaging-app#readme",
+	"devDependencies": {
+		"concurrently": "^9.2.4"
+	}
 }
