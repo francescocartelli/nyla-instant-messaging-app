@@ -1,0 +1,250 @@
+/* =========================================
+   FLEXBOX & ALIGNMENT
+   ========================================= */
+
+.d-flex {
+    display: flex !important;
+}
+
+.flex-row {
+    flex-direction: row !important;
+}
+
+.flex-column {
+    flex-direction: column !important;
+}
+
+.flex-grow {
+    flex-grow: 1 !important;
+}
+
+.flex-grow-1 {
+    flex-grow: 1 !important;
+}
+
+.flex-shrink- {
+    flex-shrink: 1 !important;
+}
+
+.flex-basis {
+    flex-basis: auto;
+}
+
+.flex-direction {
+    flex-direction: inherit;
+}
+
+.flex-start {
+    justify-content: flex-start !important;
+}
+
+.flex-end {
+    justify-content: flex-end !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+.align-items-start {
+    align-items: flex-start !important;
+}
+
+.align-items-stretch {
+    align-items: stretch !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.justify-content-center {
+    justify-content: center !important;
+}
+
+.justify-content-end {
+    justify-content: flex-end !important;
+}
+
+.align-self-auto {
+    align-self: auto !important;
+}
+
+.align-self-start {
+    align-self: flex-start !important;
+}
+
+.align-self-center {
+    align-self: center !important;
+}
+
+.align-self-end {
+    align-self: flex-end !important;
+}
+
+.align-self-stretch {
+    align-self: stretch !important;
+}
+
+.align-self-baseline {
+    align-self: baseline !important;
+}
+
+/* =========================================
+   CUSTOM RESPONSIVE FLEX
+   ========================================= */
+
+.flex-row-col-adaptive {
+    display: flex;
+    flex-direction: row;
+}
+
+@media (max-width: 767.98px) {
+    .flex-row-col-adaptive {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   SIZING
+   ========================================= */
+
+.h-0 {
+    height: 0 !important;
+}
+
+.w-100 {
+    width: 100% !important;
+}
+
+.w-300 {
+    width: 300px !important;
+}
+
+/* =========================================
+   CUSTOM TEXT UTILITIES
+   ========================================= */
+
+.text-align {
+    text-align: inherit;
+}
+
+.text-decoration {
+    text-decoration: inherit;
+}
+
+.text-overflow {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-precise {
+    text-align: justify;
+}
+
+.text-val {
+    vertical-align: middle;
+}
+
+.text-transform {
+    text-transform: inherit;
+}
+
+/* =========================================
+   POSITION
+   ========================================= */
+
+.position-static {
+    position: static !important;
+}
+
+.position-relative {
+    position: relative !important;
+}
+
+.position-absolute {
+    position: absolute !important;
+}
+
+.position-fixed {
+    position: fixed !important;
+}
+
+.position-sticky {
+    position: sticky !important;
+}
+
+/* =========================================
+   SCROLL
+   ========================================= */
+
+.scroll-x {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.scroll-y {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   GAP
+   ========================================= */
+
+.gap-0 {
+    gap: 0 !important;
+}
+
+.gap-1 {
+    gap: 0.25rem !important;
+}
+
+.gap-2 {
+    gap: 0.5rem !important;
+}
+
+.gap-3 {
+    gap: 1rem !important;
+}
+
+.gap-4 {
+    gap: 1.5rem !important;
+}
+
+.gap-5 {
+    gap: 3rem !important;
+}
+
+/* =========================================
+   COLORS
+   ========================================= */
+
+.back-1 {
+    background-color: var(--color-bg-subtle);
+}
+
+.back-2 {
+    background-color: var(--color-surface);
+}
+
+.fore-1 {
+    color: var(--text-primary) !important;
+}
+
+.fore-2 {
+    color: var(--text-secondary) !important;
+}
+
+.fore-success {
+    color: var(--color-success);
+}
+
+.fore-danger {
+    color: var(--color-danger);
+}
+
+.fore-2-neg {
+    background-color: var(--text-secondary) !important;
+    color: var(--color-bg-subtle);
+}

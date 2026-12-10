@@ -1,10 +1,13 @@
 import { useCallback } from 'react'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom'
 
 import './App.css'
 
-import '@/styles/style.css'
-import '@/styles/colors.css'
+import '@/styles/misc.css'
+import '@/styles/schemes.css'
+import '@/styles/spacing.css'
+import '@/styles/tokens.css'
+import '@/styles/typography.css'
 
 import { AuthWall } from '@/components/Commons/AuthWalls'
 import { IsLogged, IsNotLogged } from '@/components/Commons/Barriers'
@@ -15,13 +18,13 @@ import { WebSocketProvider } from '@/components/Ws/WsContext'
 
 import AboutPage from '@/pages/About/About'
 import AccountPage from '@/pages/Account/Account'
-import HomePage from '@/pages/Home/Home'
-import UsersSearchPage from '@/pages/Users/Users'
-import ChatsPage from '@/pages/Chats/Chats'
 import ChatPage from '@/pages/Chats/Chat'
+import ChatsPage from '@/pages/Chats/Chats'
 import NewChatEditorPage from '@/pages/Chats/NewChatEditor'
+import HomePage from '@/pages/Home/Home'
 import NotFoundPage from '@/pages/NotFound/NotFound'
 import SettingsPage from '@/pages/Settings/Settings'
+import UsersSearchPage from '@/pages/Users/Users'
 
 import { useAuth } from '@/hooks'
 
