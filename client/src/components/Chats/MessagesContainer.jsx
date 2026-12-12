@@ -5,7 +5,7 @@ import { Button } from '@/components/Commons/Buttons'
 import { StatusLayout } from '@/components/Commons/Layout'
 import { InformationBox, SomethingWentWrong } from '@/components/Commons/Misc'
 
-import MessageCard from './MessageCard'
+import { MessageCard } from './MessageCard'
 import MessageEditor from './MessageEditor'
 import NewMessagesBadge from './NewMessagesBadge'
 import ReplyToEditor from './ReplyToEditor'
@@ -57,7 +57,7 @@ function MessagesContainer({
         )
 
     return <>
-        <div className="d-flex flex-column flex-grow-1 gap-2 pr-2 pl-2">
+        <div className="d-flex flex-column flex-grow-1 gap-1 pr-2 pl-2">
             {messagesCursor.current !== null && <Button onClick={onGetPreviousMessagesClick} disabled={!messagesRefetchStatus.isReady}>
                 <StatusLayout status={messagesRefetchStatus}
                     loading={<>Loading...</>}

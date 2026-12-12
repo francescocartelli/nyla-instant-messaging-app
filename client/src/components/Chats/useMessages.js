@@ -3,6 +3,12 @@ import { useMemo, useState } from "react"
 export function useMessages(messageMapping) {
     const [messages, setMessages] = useState([])
 
+    const mapAt = (messages, idx) => {
+        if (!messages[idx]) return messages[idx]
+
+        return messageMapping(messages[idx], messages[idx - 1], messages[idx + 1])
+    }
+
     const actions = useMemo(() => ({
         update: (id, message) =>
             setMessages(p => {
@@ -11,65 +17,46 @@ export function useMessages(messageMapping) {
 
                 const n = [...p]
 
-                const prev = n[idx - 1]
-                n[idx] = messageMapping({ ...n[idx], ...message }, prev)
-
-                if (n[idx + 1]) {
-                    n[idx + 1] = messageMapping(n[idx + 1], n[idx])
-                }
+                n[idx] = messageMapping({ ...n[idx], ...message }, n[idx - 1], n[idx + 1])
+                if (n[idx - 1]) n[idx - 1] = messageMapping(n[idx - 1], n[idx - 2], n[idx])
+                if (n[idx + 1]) n[idx + 1] = messageMapping(n[idx + 1], n[idx], n[idx + 2])
 
                 return n
             }),
         append: message =>
             setMessages(p => {
-                const prev = p[p.length - 1]
-                return [...p, messageMapping(message, prev)]
+                const n = [...p, message]
+                n[n.length - 1] = mapAt(n, n.length - 1)
+
+                if (n.length > 1) n[n.length - 2] = mapAt(n, n.length - 2)
+
+                return n
             }),
         prepend: message =>
             setMessages(p => {
-                const first = messageMapping(message, undefined)
+                const n = [message, ...p]
 
-                if (p[0]) {
-                    p = [
-                        messageMapping(p[0], first),
-                        ...p.slice(1)
-                    ]
-                }
+                n[0] = mapAt(n, 0)
+                if (n[1]) n[1] = mapAt(n, 1)
 
-                return [first, ...p]
+                return n
             }),
-
         extend: messages =>
             setMessages(p => {
-                const startPrev = p[p.length - 1]
+                const n = [...p, ...messages]
 
-                const mapped = messages.reduce((acc, m) => {
-                    const prev = acc.length
-                        ? acc[acc.length - 1]
-                        : startPrev
+                for (let i = p.length - 1; i < n.length; i++) n[i] = mapAt(n, i)
 
-                    acc.push(messageMapping(m, prev))
-                    return acc
-                }, [])
-
-                return [...p, ...mapped]
+                return n
             }),
         prextend: messages =>
             setMessages(p => {
-                const mapped = messages.reduce((acc, m) => {
-                    const prev = acc.length ? acc[acc.length - 1] : undefined
-                    acc.push(messageMapping(m, prev))
-                    return acc
-                }, [])
+                const n = [...messages, ...p]
 
-                if (p[0]) {
-                    p = [
-                        messageMapping(p[0], mapped[mapped.length - 1]),
-                        ...p.slice(1)
-                    ]
-                }
+                for (let i = 0; i < messages.length; i++) n[i] = mapAt(n, i)
+                if (messages.length && p.length) n[messages.length] = mapAt(n, messages.length)
 
-                return [...mapped, ...p]
+                return n
             }),
         delete: id =>
             setMessages(p => {
@@ -77,13 +64,10 @@ export function useMessages(messageMapping) {
                 if (idx === -1) return p
 
                 const n = [...p]
-                const prev = n[idx - 1]
-
                 n.splice(idx, 1)
 
-                if (n[idx]) {
-                    n[idx] = messageMapping(n[idx], prev)
-                }
+                if (n[idx]) n[idx] = mapAt(n, idx)
+                if (n[idx - 1]) n[idx - 1] = mapAt(n, idx - 1)
 
                 return n
             })

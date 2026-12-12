@@ -29,8 +29,6 @@ function LinkButton({ children }) {
     const onMouseDown = (ev) => {
         const { selection } = editor
 
-        console.log(selection)
-
         ev.preventDefault()
         setVisible(true)
 

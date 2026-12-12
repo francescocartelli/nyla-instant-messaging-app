@@ -1,5 +1,6 @@
-import { GhostButton } from '@/components/Commons/Buttons'
 import { ChevronDoubleLeft, ChevronLeft, ChevronRight, ChevronDoubleRight } from 'react-bootstrap-icons'
+
+import { GhostButton } from '@/components/Commons/Buttons'
 
 import './PagesControl.css'
 

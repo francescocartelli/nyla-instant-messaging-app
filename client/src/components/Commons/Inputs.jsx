@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { CheckCircle, ChevronUp, ExclamationCircle } from 'react-bootstrap-icons'
 
-import { GhostButton } from '@/components/commons/Buttons'
+import { GhostButton } from '@/components/Commons/Buttons'
 
 import './Inputs.css'
 

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router'
 
 import { flatRTNodes } from '@/components/SEditor/utils'
 import { WebSocketContext, channelTypes } from '@/components/Ws/WsContext'
-import { GhostButton } from '@/components/commons/Buttons'
+import { GhostButton } from '@/components/Commons/Buttons'
 
 import './Push.css'
 

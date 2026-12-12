@@ -16,19 +16,6 @@ function OptionsLayout({ option, options }) {
     return displayed
 }
 
-function ShowMoreLayout({ children }) {
-    const [isExpanded, setExpanded] = useState(false)
-
-    return <div className='d-flex flex-row align-items-center gap-1'>
-        <div className='d-flex flex-row align-items-center gap-1' style={{ visibility: isExpanded ? 'visible' : 'hidden', transition: 'none' }}>{children}</div>
-        <GhostButton aria-label={`${isExpanded ? 'Collapse' : 'Expand'} options`} onClick={() => setExpanded(p => !p)}>
-            {isExpanded
-                ? <ChevronRight className="fs-80" />
-                : <ThreeDots className="fs-80" />}
-        </GhostButton>
-    </div>
-}
-
 function MoreOptions({ buttons }) {
     const [isExpanded, setExpanded] = useState(false)
     const toggleExpansion = useCallback(() => setExpanded(p => !p), [])
@@ -44,4 +31,4 @@ function MoreOptions({ buttons }) {
     </div>
 }
 
-export { MoreOptions, OptionsLayout, ShowMoreLayout, StatusLayout }
+export { MoreOptions, OptionsLayout, StatusLayout }

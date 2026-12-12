@@ -111,30 +111,6 @@
     width: 300px;
 }
 
-.message-card-width {
-    width: fit-content;
-    max-width: 60%;
-    max-width: 480px;
-}
-
-@media only screen and (max-width: 600px) {
-    .message-card-width {
-        width: fit-content;
-        max-width: 80%;
-    }
-}
-
-.message-card-tag {
-    padding: 0.1rem 0.25rem;
-    border-radius: var(--border-radius-2);
-    margin-top: -0.1rem;
-    margin-bottom: -0.1rem;
-}
-
-.min-w-100 {
-    min-width: 100px;
-}
-
 .skeleton-text-precise {
     width: fit-content;
     border-radius: var(--border-radius-3);

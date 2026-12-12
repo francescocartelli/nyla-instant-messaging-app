@@ -1,0 +1,40 @@
+.radial-menu {
+    position: relative;
+}
+
+.radial-trigger {
+    position: relative;
+    z-index: 10;
+}
+
+.radial-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        transform 400ms cubic-bezier(.2, 1.6, .4, 1),
+        opacity 200ms ease;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.radial-item.visible {
+    transform: translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+    );
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: var(--delay);
+}
+
+.radial-trigger:active {
+    transform: scale(0.85);
+}
+
+.radial-item svg {
+    max-width: none;
+}
