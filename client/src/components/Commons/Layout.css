@@ -1,0 +1,10 @@
+.full-page-container {
+	width: 100%;
+	min-height: 100vh;
+	min-height: 100dvh;
+
+	box-sizing: border-box;
+
+	display: flex;
+	flex-direction: column;
+}

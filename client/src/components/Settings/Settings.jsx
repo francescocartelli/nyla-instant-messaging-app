@@ -1,25 +1,20 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Check2, Hourglass, Pencil, XCircle } from 'react-bootstrap-icons'
 
 import { useStatus } from '@/hooks'
 
 import { Button } from '@/components/Commons/Buttons'
 import { StatusLayout } from '@/components/Commons/Layout'
+import { Accordion } from '@/components/Commons/Accordion'
+
+import './Settings.css'
 
 function Title({ children }) {
-    return <h3 className="fore-2 m-0">{children}</h3>
+    return <h2 className="fore-2 mb-0">{children}</h2>
 }
 
-function SectionTitle({ children }) {
-    return <h5 className="fore-2 fs-120 fw-600 m-0">{children}</h5>
-}
-
-function SettingSection({ title, children, footer }) {
-    return <div className="d-flex flex-column align-items-stretch gap-5">
-        <SectionTitle>{title}</SectionTitle>
-        {children}
-        <p className="fore-2 fs-80 m-0">{footer}</p>
-    </div>
+function SettingSection(props) {
+    return <Accordion {...props} />
 }
 
 function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onSubmit, onSuccess, onCancel, confirmDisabled, editDisabled }) {
@@ -36,29 +31,29 @@ function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onS
     }
 
     const onCancelClick = () => {
-        onCancel()
+        onCancel?.()
         setEditing(false)
     }
 
-    const setting = useMemo(() => onRenderSetting({
+    const setting = onRenderSetting({
         value: value,
         onChange: ev => setValue(ev.target.value),
         disabled: !isEditing,
         isInvalid
-    }), [onRenderSetting, value, setValue, isEditing, isInvalid])
+    })
 
     const onEditClick = () => setEditing(true)
 
-    return <form className="d-flex flex-row gap-3 align-items-center">
-        <div className="flex-grow-1">
+    return <form className="settings-form" onSubmit={onSubmitClick}>
+        <div className="settings-input-wrapper">
             {setting}
         </div>
         <StatusLayout status={submitStatus}
             loading={<Button disabled><Hourglass className="fore-2 size-1" /></Button>}
             ready={isEditing ? <>
-                <Button aria-label="Confirm edit" disabled={isInvalid || confirmDisabled} onClick={onSubmitClick}><Check2 className="fore-2 size-1" /></Button>
-                <Button aria-label="Cancel edit" onClick={onCancelClick}><XCircle className="fore-2 size-1" /></Button>
-            </> : <Button aria-label="Edit" onClick={onEditClick} disabled={editDisabled}><Pencil className="fore-2 size-1" /></Button>}
+                <Button type="submit" aria-label="Confirm edit" disabled={isInvalid || confirmDisabled}><Check2 className="fore-2 size-1" /></Button>
+                <Button type="button" aria-label="Cancel edit" onClick={onCancelClick}><XCircle className="fore-2 size-1" /></Button>
+            </> : <Button type="button" aria-label="Edit" onClick={onEditClick} disabled={editDisabled}><Pencil className="fore-2 size-1" /></Button>}
         />
     </form>
 }

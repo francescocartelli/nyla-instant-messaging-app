@@ -1,3 +1,4 @@
+
 .button-wrap {
     display: flex;
     flex-direction: row;
@@ -16,7 +17,9 @@
         background-color 0.2s linear,
         border-color 0.2s linear,
         color 0.2s linear,
-        opacity 0.2s linear;
+        opacity 0.2s linear,
+        transform 0.1s ease,
+        box-shadow 0.1s ease;
     white-space: nowrap;
     min-height: 3.25rem;
     min-width: 3.25rem;
@@ -36,6 +39,11 @@
     background-color: var(--color-surface-active);
     border-color: var(--color-border-active);
     color: var(--text-primary);
+}
+
+.button-wrap:not(:disabled):active {
+    transform: translateY(2px);
+    box-shadow: none;
 }
 
 .button-wrap:focus-visible {
@@ -58,7 +66,9 @@
     padding: 0;
     color: var(--text-secondary);
     border: none;
-    transition: color 0.2s linear;
+    transition:
+        color 0.2s linear,
+        transform 0.1s ease;
     cursor: pointer;
 }
 
@@ -68,6 +78,7 @@
 
 .ghost-button:not(:disabled):active {
     color: var(--text-primary);
+    transform: translateY(3px) scale(0.97);
 }
 
 .ghost-button:focus-visible {
@@ -79,4 +90,11 @@
 .ghost-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-wrap,
+    .ghost-button {
+        transition: none;
+    }
 }

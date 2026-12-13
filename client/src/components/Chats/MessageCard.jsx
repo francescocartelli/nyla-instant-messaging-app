@@ -13,7 +13,7 @@ const tenMinutesMillis = 10 * 60 * 1000
 
 function DateLabel({ date }) {
     return <div className="d-flex align-items-center card-2 text-center align-self-center mt-3">
-        <span className="fs-80 fore-2 pl-3 pl-3">{date}</span>
+        <span className="fs-80 fore-2 pl-3 pr-3">{date}</span>
     </div>
 }
 
@@ -107,23 +107,23 @@ export function MessageCard({ message, onUpdate, onDelete, onReplyTo }) {
                         {message.isPending && <Hourglass className="fore-2" />}
                         {!message.isPending && !message.isError && !isEdit && <GooeyRevealButton radius={1.5}>
                             {isVisible && <GhostButton onClick={() => setEdit(true)}>
-                                <PencilFill className='fs-80' />
+                                <PencilFill className='fs-90'/>
                             </GhostButton>}
                             <GhostButton onClick={onDelete}>
-                                <TrashFill className='fs-80' />
+                                <TrashFill className='fs-90'/>
                             </GhostButton>
                             <GhostButton onClick={() => onReplyTo(message)}>
-                                <Reply className='fs-80' />
+                                <Reply className='fs-90'/>
                             </GhostButton>
                         </GooeyRevealButton>}
                     </> : <GooeyRevealButton>
                         <GhostButton onClick={() => onReplyTo(message)} >
-                            <Reply className='fs-80' />
+                            <Reply className='fs-90'/>
                         </GhostButton>
                     </GooeyRevealButton>}
                     {!message.hideBottom && <MessageTail isFlipped={message.isFromOther}
-                        fill="var(--color-bg-subtle)"
-                        stroke="var(--color-border)" />}
+                        fill="var(--color-surface)"
+                        stroke="var(--color-border-subtle)" />}
                 </div>}
         </div>
     </>
@@ -142,7 +142,7 @@ export function SkeletonMessageCard({ message }) {
             <span className="fore-2 fs-70 pl-3 skeleton skeleton-text">______</span>
         </div>
         {!message.hideBottom && <MessageTail isFlipped={message.isFromOther}
-            fill="var(--color-bg-subtle)"
-            stroke="var(--color-border)" />}
+            fill="var(--color-surface)"
+            stroke="var(--color-border-subtle)" />}
     </div>
 }

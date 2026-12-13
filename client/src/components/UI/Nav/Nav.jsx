@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { BoxArrowInRight, BoxArrowRight, Chat, ChatFill, ChevronDown, ChevronUp, Gear, GearFill, Hourglass, InfoCircle, InfoCircleFill, List, People, PeopleFill, XCircleFill } from 'react-bootstrap-icons'
+import { BoxArrowInRight, BoxArrowRight, Chat, ChatFill, ChevronDown, ChevronUp, Gear, GearFill, Hourglass, List, People, PeopleFill, QuestionCircle, QuestionCircleFill, XCircleFill } from 'react-bootstrap-icons'
 import { Link, useLocation } from 'react-router-dom'
 
 import './Nav.css'
@@ -7,7 +7,8 @@ import './Nav.css'
 import { IsLogged, IsNotLogged } from '@/components/Commons/Barriers'
 import { StatusLayout } from '@/components/Commons/Layout'
 import { Logo, LogoGrad } from '@/components/Icons'
-import { Footer } from '../Footer/Footer'
+
+import { Credits } from '@/components/UI/Footer/Footer'
 
 import { useStatus } from '@/hooks'
 
@@ -117,9 +118,9 @@ function Nav({ isWaitingUser, user, setUser, onLogout }) {
                         defaultChildren={<><People /> <span>People</span></>}
                         selectedChildren={<><PeopleFill /> <span>People</span></>} />
                 </IsLogged>
-                <NavItem to={"/about"} onClick={onClickDefaultNavItems}
-                    defaultChildren={<><InfoCircle /> <span>About</span></>}
-                    selectedChildren={<><InfoCircleFill /> <span>About</span></>} />
+                <NavItem to={"/help"} onClick={onClickDefaultNavItems}
+                    defaultChildren={<><QuestionCircle /> <span>Help</span></>}
+                    selectedChildren={<><QuestionCircleFill /> <span>Help</span></>} />
                 <FlexGrow />
                 <IsLogged isWaitingUser={isWaitingUser} user={user}>
                     <AccountNavItem logout={logout} username={user?.username} onClickDefaultNavItems={onClickDefaultNavItems} />
@@ -131,7 +132,9 @@ function Nav({ isWaitingUser, user, setUser, onLogout }) {
                     </NavItem>
                 </IsNotLogged>
                 <SepLine />
-                <div className="show-small row justify-content-center"><Footer /></div>
+                <div className="show-small row justify-content-center">
+                    <Credits />
+                </div>
             </ul>
         </div>
     </nav>

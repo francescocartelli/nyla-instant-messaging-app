@@ -37,8 +37,8 @@ export function GooeyRevealButton({ children, radius = 1, unit='rem', delay = 10
             aria-expanded={isExpanded}
             onClick={() => setExpanded(p => !p)}>
             {isExpanded
-                ? <X className="fs-80" />
-                : <ThreeDots className="fs-80" />}
+                ? <X className="fs-90"  />
+                : <ThreeDots className="fs-90" />}
         </GhostButton>
     </div>
 }

@@ -16,7 +16,7 @@ import { Nav } from '@/components/UI/Nav/Nav'
 import { PushContainer } from '@/components/UI/Push/Push'
 import { WebSocketProvider } from '@/components/Ws/WsContext'
 
-import AboutPage from '@/pages/About/About'
+import HelpPage from '@/pages/Help/Help'
 import AccountPage from '@/pages/Account/Account'
 import ChatPage from '@/pages/Chats/Chat'
 import ChatsPage from '@/pages/Chats/Chats'
@@ -52,7 +52,7 @@ function App() {
         <Nav isWaitingUser={isLoading} user={user} setUser={setUser} onLogout={usersAPI.logout} />
         <BodyContainer>
           <Routes>
-            <Route path="/about" element={<AboutPage />} />
+            <Route path="/help" element={<HelpPage />} />
             <Route path="/account" element={<>
               <IsNotLogged isWaitingUser={isLoading} user={user}><AccountPage setUser={setUser} /> </IsNotLogged>
               <IsLogged isWaitingUser={isLoading} user={user}><Navigate to="/" /></IsLogged>

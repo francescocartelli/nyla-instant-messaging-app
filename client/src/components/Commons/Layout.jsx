@@ -1,7 +1,9 @@
 import { useCallback, useMemo, useState } from 'react'
-import { ChevronRight, ThreeDots, ThreeDotsVertical } from 'react-bootstrap-icons'
+import { ChevronRight, ThreeDotsVertical } from 'react-bootstrap-icons'
 
-import { Button, GhostButton } from '@/components/Commons/Buttons'
+import { Button } from '@/components/Commons/Buttons'
+
+import './Layout.css'
 
 function StatusLayout({ status: { isLoading, isReady, isError }, loading = <></>, ready = <></>, error = <></> }) {
     if (isLoading) return loading
@@ -31,4 +33,11 @@ function MoreOptions({ buttons }) {
     </div>
 }
 
-export { MoreOptions, OptionsLayout, StatusLayout }
+function FullPageContainer({ className, children, ...props }) {
+    return <div className={`full-page-container${className ? ` ${className}` : ''}`} {...props}>
+        {children}
+    </div>
+}
+
+export { FullPageContainer, MoreOptions, OptionsLayout, StatusLayout }
+

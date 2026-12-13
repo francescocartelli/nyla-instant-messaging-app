@@ -1,5 +1,9 @@
+
 :root {
-    /* FONT SIZES */
+    /* =========================================
+       FONT SIZES
+       ========================================= */
+
     --font-size-60: 0.6rem;
     --font-size-70: 0.7rem;
     --font-size-80: 0.8rem;
@@ -16,7 +20,10 @@
     --font-size-190: 1.9rem;
     --font-size-200: 2rem;
 
-    /* HEADING SIZES */
+    /* =========================================
+       HEADING SIZES
+       ========================================= */
+
     --heading-size-1: 2.5rem;
     --heading-size-2: 2rem;
     --heading-size-3: 1.75rem;
@@ -24,7 +31,10 @@
     --heading-size-5: 1.25rem;
     --heading-size-6: 1rem;
 
-    /* FONT WEIGHTS */
+    /* =========================================
+       FONT WEIGHTS
+       ========================================= */
+
     --font-weight-300: 300;
     --font-weight-400: 400;
     --font-weight-500: 500;
@@ -33,49 +43,351 @@
     --font-weight-800: 800;
     --font-weight-900: 900;
 
-    /* LINE HEIGHTS */
+    /* =========================================
+       FONT FAMILY
+       ========================================= */
+
+    --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+
+    --font-family-serif: Georgia, "Times New Roman", serif;
+
+    --font-family-monospace: "SFMono-Regular", Consolas,
+        "Liberation Mono", monospace;
+
+    /* =========================================
+       FONT STYLE
+       ========================================= */
+
+    --font-style-normal: normal;
+    --font-style-italic: italic;
+    --font-style-oblique: oblique;
+
+    /* =========================================
+       LETTER SPACING
+       ========================================= */
+
+    --letter-spacing-tighter: -0.05em;
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+    --letter-spacing-widest: 0.1em;
+
+    /* =========================================
+       LINE HEIGHTS
+       ========================================= */
+
+    --line-height-none: 1;
     --line-height-tight: 1.2;
+    --line-height-snug: 1.35;
     --line-height-normal: 1.5;
     --line-height-relaxed: 1.75;
+    --line-height-loose: 2;
 
-    /* SPACING */
+    /* =========================================
+       TEXT TRANSFORM
+       ========================================= */
+
+    --text-transform-none: none;
+    --text-transform-uppercase: uppercase;
+    --text-transform-lowercase: lowercase;
+    --text-transform-capitalize: capitalize;
+
+    /* =========================================
+       TEXT DECORATION
+       ========================================= */
+
+    --text-decoration-none: none;
+    --text-decoration-underline: underline;
+    --text-decoration-line-through: line-through;
+    --text-decoration-overline: overline;
+
+    /* =========================================
+       FONT VARIANTS
+       ========================================= */
+
+    --font-variant-normal: normal;
+    --font-variant-small-caps: small-caps;
+
+    /* =========================================
+       TEXT RENDERING
+       ========================================= */
+
+    --text-rendering-auto: auto;
+    --text-rendering-optimize-legibility: optimizeLegibility;
+    --text-rendering-geometric-precision: geometricPrecision;
+
+    /* =========================================
+       FLUID TYPOGRAPHY
+       ========================================= */
+
+    --font-size-fluid-1: clamp(1.5rem, 3vw, 2rem);
+    --font-size-fluid-2: clamp(2rem, 5vw, 2.5rem);
+    --font-size-fluid-3: clamp(2.5rem, 7vw, 4rem);
+
+    /* =========================================
+       TYPOGRAPHY SPACING
+       ========================================= */
+
     --heading-margin-bottom: 0.5rem;
+    --paragraph-margin-bottom: 1rem;
 }
 
 /* =========================================
    FONT SIZES
    ========================================= */
 
-.fs-60  { font-size: var(--font-size-60); }
-.fs-70  { font-size: var(--font-size-70); }
-.fs-80  { font-size: var(--font-size-80); }
-.fs-90  { font-size: var(--font-size-90); }
-.fs-100 { font-size: var(--font-size-100); }
-.fs-110 { font-size: var(--font-size-110); }
-.fs-120 { font-size: var(--font-size-120); }
-.fs-130 { font-size: var(--font-size-130); }
-.fs-140 { font-size: var(--font-size-140); }
-.fs-150 { font-size: var(--font-size-150); }
-.fs-160 { font-size: var(--font-size-160); }
-.fs-170 { font-size: var(--font-size-170); }
-.fs-180 { font-size: var(--font-size-180); }
-.fs-190 { font-size: var(--font-size-190); }
-.fs-200 { font-size: var(--font-size-200); }
+.fs-60 {
+    font-size: var(--font-size-60) !important;
+}
+
+.fs-70 {
+    font-size: var(--font-size-70) !important;
+}
+
+.fs-80 {
+    font-size: var(--font-size-80) !important;
+}
+
+.fs-90 {
+    font-size: var(--font-size-90) !important;
+}
+
+.fs-100 {
+    font-size: var(--font-size-100) !important;
+}
+
+.fs-110 {
+    font-size: var(--font-size-110) !important;
+}
+
+.fs-120 {
+    font-size: var(--font-size-120) !important;
+}
+
+.fs-130 {
+    font-size: var(--font-size-130) !important;
+}
+
+.fs-140 {
+    font-size: var(--font-size-140) !important;
+}
+
+.fs-150 {
+    font-size: var(--font-size-150) !important;
+}
+
+.fs-160 {
+    font-size: var(--font-size-160) !important;
+}
+
+.fs-170 {
+    font-size: var(--font-size-170) !important;
+}
+
+.fs-180 {
+    font-size: var(--font-size-180) !important;
+}
+
+.fs-190 {
+    font-size: var(--font-size-190) !important;
+}
+
+.fs-200 {
+    font-size: var(--font-size-200) !important;
+}
+
+/* =========================================
+   FLUID FONT SIZES
+   ========================================= */
+
+.fs-fluid-1 {
+    font-size: var(--font-size-fluid-1) !important;
+}
+
+.fs-fluid-2 {
+    font-size: var(--font-size-fluid-2) !important;
+}
+
+.fs-fluid-3 {
+    font-size: var(--font-size-fluid-3) !important;
+}
 
 /* =========================================
    FONT WEIGHTS
    ========================================= */
 
-.fw-300 { font-weight: var(--font-weight-300); }
-.fw-400 { font-weight: var(--font-weight-400); }
-.fw-500 { font-weight: var(--font-weight-500); }
-.fw-600 { font-weight: var(--font-weight-600); }
-.fw-700 { font-weight: var(--font-weight-700); }
-.fw-800 { font-weight: var(--font-weight-800); }
-.fw-900 { font-weight: var(--font-weight-900); }
+.fw-300 {
+    font-weight: var(--font-weight-300) !important;
+}
+
+.fw-400 {
+    font-weight: var(--font-weight-400) !important;
+}
+
+.fw-500 {
+    font-weight: var(--font-weight-500) !important;
+}
+
+.fw-600 {
+    font-weight: var(--font-weight-600) !important;
+}
+
+.fw-700 {
+    font-weight: var(--font-weight-700) !important;
+}
+
+.fw-800 {
+    font-weight: var(--font-weight-800) !important;
+}
+
+.fw-900 {
+    font-weight: var(--font-weight-900) !important;
+}
 
 /* =========================================
-   ALIGNMENT & TEXT UTILITIES
+   FONT FAMILY
+   ========================================= */
+
+.font-sans {
+    font-family: var(--font-family-sans) !important;
+}
+
+.font-serif {
+    font-family: var(--font-family-serif) !important;
+}
+
+.font-monospace {
+    font-family: var(--font-family-monospace) !important;
+}
+
+/* =========================================
+   FONT STYLE
+   ========================================= */
+
+.font-normal {
+    font-style: var(--font-style-normal) !important;
+}
+
+.font-italic {
+    font-style: var(--font-style-italic) !important;
+}
+
+.font-oblique {
+    font-style: var(--font-style-oblique) !important;
+}
+
+/* =========================================
+   LETTER SPACING
+   ========================================= */
+
+.ls-tighter {
+    letter-spacing: var(--letter-spacing-tighter) !important;
+}
+
+.ls-tight {
+    letter-spacing: var(--letter-spacing-tight) !important;
+}
+
+.ls-normal {
+    letter-spacing: var(--letter-spacing-normal) !important;
+}
+
+.ls-wide {
+    letter-spacing: var(--letter-spacing-wide) !important;
+}
+
+.ls-wider {
+    letter-spacing: var(--letter-spacing-wider) !important;
+}
+
+.ls-widest {
+    letter-spacing: var(--letter-spacing-widest) !important;
+}
+
+/* =========================================
+   LINE HEIGHT
+   ========================================= */
+
+.lh-none {
+    line-height: var(--line-height-none) !important;
+}
+
+.lh-tight {
+    line-height: var(--line-height-tight) !important;
+}
+
+.lh-snug {
+    line-height: var(--line-height-snug) !important;
+}
+
+.lh-normal {
+    line-height: var(--line-height-normal) !important;
+}
+
+.lh-relaxed {
+    line-height: var(--line-height-relaxed) !important;
+}
+
+.lh-loose {
+    line-height: var(--line-height-loose) !important;
+}
+
+/* =========================================
+   TEXT TRANSFORM
+   ========================================= */
+
+.text-none {
+    text-transform: var(--text-transform-none) !important;
+}
+
+.text-uppercase {
+    text-transform: var(--text-transform-uppercase) !important;
+}
+
+.text-lowercase {
+    text-transform: var(--text-transform-lowercase) !important;
+}
+
+.text-capitalize {
+    text-transform: var(--text-transform-capitalize) !important;
+}
+
+/* =========================================
+   TEXT DECORATION
+   ========================================= */
+
+.text-decoration-none {
+    text-decoration: var(--text-decoration-none) !important;
+}
+
+.text-underline {
+    text-decoration: var(--text-decoration-underline) !important;
+}
+
+.text-line-through {
+    text-decoration: var(--text-decoration-line-through) !important;
+}
+
+.text-overline {
+    text-decoration: var(--text-decoration-overline) !important;
+}
+
+/* =========================================
+   FONT VARIANT
+   ========================================= */
+
+.font-variant-normal {
+    font-variant: var(--font-variant-normal) !important;
+}
+
+.font-small-caps {
+    font-variant: var(--font-variant-small-caps) !important;
+}
+
+/* =========================================
+   TEXT ALIGNMENT
    ========================================= */
 
 .text-left {
@@ -94,6 +406,10 @@
     text-align: justify !important;
 }
 
+/* =========================================
+   TEXT WRAPPING
+   ========================================= */
+
 .text-nowrap {
     white-space: nowrap !important;
 }
@@ -108,12 +424,37 @@
     white-space: normal !important;
 }
 
+.text-break {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+/* =========================================
+   TEXT RENDERING
+   ========================================= */
+
+.text-rendering-auto {
+    text-rendering: var(--text-rendering-auto);
+}
+
+.text-rendering-legible {
+    text-rendering: var(--text-rendering-optimize-legibility);
+}
+
+.text-rendering-geometric {
+    text-rendering: var(--text-rendering-geometric-precision);
+}
+
+/* =========================================
+   TEXT COLORS
+   ========================================= */
+
 .text-warning {
     color: #ffc107 !important;
 }
 
 /* =========================================
-   HEADINGS, LINKS, PARAGRAPHS
+   HEADINGS
    ========================================= */
 
 h1,
@@ -125,6 +466,7 @@ h6 {
     line-height: var(--line-height-tight);
     font-weight: var(--font-weight-500);
     margin-bottom: var(--heading-margin-bottom);
+    letter-spacing: var(--heading-letter-spacing);
 }
 
 h1 {
@@ -163,10 +505,19 @@ h6 {
     font-weight: var(--font-weight-500) !important;
 }
 
+/* =========================================
+   PARAGRAPHS
+   ========================================= */
+
 p {
     overflow-wrap: break-word;
     line-height: var(--line-height-normal);
+    margin-bottom: var(--paragraph-margin-bottom);
 }
+
+/* =========================================
+   LINKS
+   ========================================= */
 
 a {
     color: inherit;

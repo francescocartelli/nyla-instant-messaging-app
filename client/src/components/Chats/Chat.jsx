@@ -5,6 +5,8 @@ import { Button } from '@/components/Commons/Buttons'
 import { StatusLayout } from '@/components/Commons/Layout'
 import { PeopleChat, PersonChat } from '@/components/Icons'
 
+import './Chat.css'
+
 function ChatAlert({ icon, title, subtitle }) {
     return <>
         {icon}
@@ -21,7 +23,7 @@ function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete
         return unsubDeleteChat
     }, [onDeleteChatSubscription, onChatDelete])
 
-    return <div className="d-flex flex-row card-1 align-items-center gap-3" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
+    return <div className="chat-header d-flex flex-row align-items-center gap-3" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
         <StatusLayout status={chatStatus}
             loading={<>
                 <div className="skeleton skeleton-icon-round-2"></div>

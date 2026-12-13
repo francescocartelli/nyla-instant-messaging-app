@@ -1,0 +1,27 @@
+.settings-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.settings-input-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.settings-input-wrapper > * {
+    width: 100%;
+    min-width: 0;
+}
+
+.settings-form button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 576px) {
+    .settings-form {
+        gap: 0.5rem;
+    }
+}

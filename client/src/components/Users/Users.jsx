@@ -54,7 +54,7 @@ function UserCardSkeletons({ nItems }) {
 function UserList({ users, status, onEmpty, length, onRenderItem, ...props }) {
     const emptyRows = useRange(length, users.length)
 
-    return <div className="d-flex card-2 flex-column overflow-hidden p-0 users-list"{...props}>
+    return <div className="users-list d-flex flex-column overflow-hidden p-0"{...props}>
         <StatusLayout status={status}
             loading={<UserCardSkeletons nItems={length} />}
             ready={<>
@@ -109,11 +109,11 @@ function UsersSearchList({ onSearch, onRenderItem = () => { }, userListProps }) 
             onRenderItem={onRenderItem}
             onEmpty={userSearch === "" ? <div className="d-flex flex-row justify-content-center align-items-center gap-3">
                 <Person className="size-2 fore-2" />
-                <p className="fore-2"><i>Mathing users will appear here...</i></p>
+                <p className="fore-2 m-3"><i>Mathing users will appear here...</i></p>
             </div> :
                 <div className="d-flex flex-row justify-content-center align-items-center gap-3">
                     <PersonXFill className="size-2 fore-2" />
-                    <p className="m-0 text-center text-center fore-2"><i>No users found...</i></p>
+                    <p className="m-3 text-center text-center fore-2"><i>No users found...</i></p>
                 </div>
             } {...userListProps} />
     </div>

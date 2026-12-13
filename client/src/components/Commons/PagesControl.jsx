@@ -14,7 +14,7 @@ export function PagesControl({ page, nPages, onChangePage = () => { }, disabled 
         <GhostButton aria-label='Go to previous page' onClick={() => onClick(page - 1)} disabled={page < 2}>
             <ChevronLeft />
         </GhostButton>
-        <span aria-current="page" className='pl-3 pl-3'>{page}</span>
+        <span aria-current="page" className='pl-3 pr-3'>{page}</span>
         <GhostButton aria-label='Go to next page' onClick={() => onClick(page + 1)} disabled={page >= nPages}>
             <ChevronRight />
         </GhostButton>

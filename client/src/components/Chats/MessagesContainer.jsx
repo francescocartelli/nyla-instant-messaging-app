@@ -57,7 +57,7 @@ function MessagesContainer({
         )
 
     return <>
-        <div className="d-flex flex-column flex-grow-1 gap-2 pl-3 pl-3">
+        <div className="d-flex flex-column flex-grow-1 gap-2 pl-3 pr-3">
             {messagesCursor.current !== null && <Button onClick={onGetPreviousMessagesClick} disabled={!messagesRefetchStatus.isReady}>
                 <StatusLayout status={messagesRefetchStatus}
                     loading={<>Loading...</>}
