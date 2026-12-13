@@ -14,7 +14,7 @@ import userAPI from '@/api/userAPI'
 
 function UserInChat({ user, onAdd, onRemove, isSelf, isSelected }) {
     return <UserCard user={user} badges={<UserBadges isSelf={isSelf} isAdmin={isSelf || user.isAdmin} />}>
-        <div className={`d-flex flex-grow-1 justify-content-end ga˚p-2 align-items-center`}>
+        <div className={`d-flex flex-grow-1 justify-content-end gap-3 align-items-center`}>
             {!isSelf && <>{
                 isSelected ? <Button key="remove" onClick={() => onRemove()}><XCircle className="fore-danger size-1" /></Button> :
                     <Button key="add" onClick={() => onAdd()}> <Check2Square className="fore-success size-1" /></Button>}
@@ -25,7 +25,7 @@ function UserInChat({ user, onAdd, onRemove, isSelf, isSelected }) {
 
 function NewChatBasicSettings({ name, onChange, close }) {
     return <BasicSettings title="Create new chat:" close={close} isGroup={true}>
-        <div className="d-flex flex-row gap-2">
+        <div className="d-flex flex-row gap-3">
             <Text className="flex-grow-1" placeholder="Group name..." value={name} onChange={onChange} />
         </div>
     </BasicSettings>
@@ -58,7 +58,7 @@ function NewChatEditorPage({ user }) {
 
     const isSubmitButtonDisabled = useMemo(() => isLoading || chat.users?.length < 2 || chat.name === "", [isLoading, chat])
 
-    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-5 mt-2 mb-1">
+    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-7 mt-3 mb-2">
         <NewChatBasicSettings close={onClose} name={chat.name} onChange={onChangeGroupName} />
         <UsersManager isAdmin={true} renderUserInSearch={renderUser} renderUserInChat={renderUser} users={chat.users} onSearch={userAPI.getUsers} />
         <Button disabled={isSubmitButtonDisabled} onClick={onSubmit}>Create Group Chat</Button>

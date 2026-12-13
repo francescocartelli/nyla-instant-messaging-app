@@ -16,7 +16,7 @@ function UsernameRegistration({ value, isInvalid, isTaken, checkStatus, ...props
                 <span><b>Required username pattern:</b></span>
                 <span>Between 8 and 20 characters are required.</span>
             </>} {...props} />
-        {isAlertVisible && <div className="card-1 d-flex flex-row gap-2 align-items-center">
+        {isAlertVisible && <div className="card-1 d-flex flex-row gap-3 align-items-center">
             <StatusLayout status={checkStatus}
                 loading={<><span className="fore-2 fs-80 flex-grow-1">Checking username uniqueness...</span> <Hourglass className="size-1 fore-2" /></>}
                 ready={isTaken ?

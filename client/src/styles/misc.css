@@ -2,21 +2,21 @@
     background-color: var(--color-bg-subtle);
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius-3);
-    padding: 0.5em;
+    padding: var(--spacing-3);
 }
 
 .card-2 {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius-3);
-    padding: 0.5em;
+    padding: var(--spacing-3);
 }
 
 .row-center {
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 0.5em;
+    padding: var(--spacing-3);
 }
 
 .size-1 {
@@ -143,26 +143,4 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.row-col-small {
-    display: flex;
-    flex-direction: row;
-}
-
-@media only screen and (max-width: 600px) {
-    .row-col-small {
-        display: flex;
-        flex-direction: column;
-    }
-}
-
-.adaptive-gap-4-1 {
-    gap: 1rem;
-}
-
-@media only screen and (max-width: 600px) {
-    .adaptive-gap-4-1 {
-        gap: 0.25rem;
-    }
 }

@@ -12,8 +12,8 @@ import './MessageCard.css'
 const tenMinutesMillis = 10 * 60 * 1000
 
 function DateLabel({ date }) {
-    return <div className="d-flex align-items-center card-2 text-center align-self-center mt-2">
-        <span className="fs-80 fore-2 pr-2 pl-2">{date}</span>
+    return <div className="d-flex align-items-center card-2 text-center align-self-center mt-3">
+        <span className="fs-80 fore-2 pl-3 pl-3">{date}</span>
     </div>
 }
 
@@ -54,7 +54,7 @@ function RepliedToCard({ id, senderUsername, content, createdAtTime, isRichText 
         {isRichText ?
             <RTViewer key={id} value={content} /> :
             <p className="m-0 text-wrap">{content}</p>}
-        <span className="d-flex flex-row gap-1 align-items-center fs-70 pr-2 flex-grow-1">
+        <span className="d-flex flex-row gap-2 align-items-center fs-70 flex-grow-1">
             <span className="fore-2 flex-grow-1">{createdAtTime}</span>
         </span>
     </div>
@@ -74,7 +74,7 @@ export function MessageCard({ message, onUpdate, onDelete, onReplyTo }) {
 
     const cardClassname = "d-flex flex-column min-w-100 message-card break-word"
         + (message.isFromOther ? " align-self-start" : " align-self-end")
-        + (message.hideTop ? "" : " mt-2 message-card-top-rounded")
+        + (message.hideTop ? "" : " mt-3 message-card-top-rounded")
         + (message.hideBottom ? "" : " message-card-bottom-rounded")
 
     return <>
@@ -87,7 +87,7 @@ export function MessageCard({ message, onUpdate, onDelete, onReplyTo }) {
             {message.isSenderVisible && !message.isDeleted && <span className="fore-2 fs-80 fw-600">{message.senderUsername}</span>}
             {message.content && <>
                 {isEdit ?
-                    <div className="d-flex flex-row gap-2 align-items-center">
+                    <div className="d-flex flex-row gap-3 align-items-center">
                         <MessageEditor initial={message.content} onSendMessage={onUpdateContent} isDisabled={message.isPending} />
                     </div> : <>
                         {message.isRichText ?
@@ -97,8 +97,8 @@ export function MessageCard({ message, onUpdate, onDelete, onReplyTo }) {
             </>}
             {message.isDeleted
                 ? <i className="fore-2">message deleted...</i>
-                : <div className="d-flex flex-row gap-2 align-items-center">
-                    <span className="d-flex flex-row gap-1 align-items-center fs-70 pr-2 flex-grow-1">
+                : <div className="d-flex flex-row gap-3 align-items-center">
+                    <span className="d-flex flex-row gap-2 align-items-center fs-70 flex-grow-1">
                         <span className="fore-2 flex-grow-1" style={{ visibility: message.isTimeVisible ? 'visible' : 'hidden' }}>{message.createdAtTime}</span>
                         {message.updatedAt && <span className="fore-2-neg message-card-tag">edited</span>}
                     </span>
@@ -130,16 +130,16 @@ export function MessageCard({ message, onUpdate, onDelete, onReplyTo }) {
 }
 
 export function SkeletonMessageCard({ message }) {
-    const cardClassname = "d-flex flex-column min-w-100 message-card break-word gap-1"
+    const cardClassname = "d-flex flex-column min-w-100 message-card break-word gap-3"
         + (message.isFromOther ? " align-self-start" : " align-self-end")
-        + (message.hideTop ? "" : " mt-2 message-card-top-rounded")
+        + (message.hideTop ? "" : " mt-3 message-card-top-rounded")
         + (message.hideBottom ? "" : " message-card-bottom-rounded")
 
     return <div className={cardClassname}>
-        <p className="m-0 text-wrap skeleton">{message.content}</p>
-        <div className="d-flex flex-row gap-1 justify-content-between">
-            <span className="fore-2 fs-70 pr-2 skeleton" style={{ visibility: message.isTimeVisible ? 'visible' : 'hidden' }}>______</span>
-            <span className="fore-2 fs-70 pr-2 skeleton">______</span>
+        <p className="m-0 text-wrap skeleton skeleton-text">{message.content}</p>
+        <div className="d-flex flex-row gap-2 justify-content-between">
+            <span className="fore-2 fs-70 pl-3 skeleton skeleton-text" style={{ visibility: message.isTimeVisible ? 'visible' : 'hidden' }}>______</span>
+            <span className="fore-2 fs-70 pl-3 skeleton skeleton-text">______</span>
         </div>
         {!message.hideBottom && <MessageTail isFlipped={message.isFromOther}
             fill="var(--color-bg-subtle)"

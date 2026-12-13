@@ -11,7 +11,7 @@ import { useDebounce, useRange, useStatus } from '@/hooks'
 import './Users.css'
 
 function EmptyUserList() {
-    return <div className="card-1 d-flex flex-row justify-content-center align-items-center gap-2">
+    return <div className="card-1 d-flex flex-row justify-content-center align-items-center gap-3">
         <Person className="size-2 fore-2" />
         <p className="m-0 text-center fore-2"><i>Users in chat will appear here...</i></p>
     </div>
@@ -38,7 +38,7 @@ function UserCard({ user, badges, children }) {
 function UserCardSkeleton() {
     return <div className="user-card w-100">
         <div className="crd-icon-30 fore-2 skeleton">_</div>
-        <div className="d-flex flex-column gap-1 flex-grow-1">
+        <div className="d-flex flex-column gap-2 flex-grow-1">
             <span className="skeleton skeleton-text-precise">________________</span>
             <span className="skeleton skeleton-text-precise">________________________________</span>
         </div>
@@ -62,7 +62,7 @@ function UserList({ users, status, onEmpty, length, onRenderItem, ...props }) {
                 {users.map(u => onRenderItem(u))}
                 {emptyRows.map((i) => <EmptyRow key={i} />)}
             </>}
-            error={<div className="d-flex flex-grow-1 align-items-center justify-content-center m-2"><ErrorAlert /></div>}
+            error={<div className="d-flex flex-grow-1 align-items-center justify-content-center m-3"><ErrorAlert /></div>}
         />
     </div>
 }
@@ -83,7 +83,7 @@ function UsersSearchInput({ value, onChange, onSearch, onLoading, onReady, onErr
         } else { onLoading(); onDebouncePlay(value) }
     }
 
-    return <div className="d-flex flex-row gap-2" >
+    return <div className="d-flex flex-row gap-3" >
         <Text title="User search:" autoComplete="new-password" value={value} placeholder="Search by username..." onChange={onChangeValue}
             left={<Search className="size-1 fore-2" />}
             right={value === ""
@@ -100,18 +100,18 @@ function UsersSearchList({ onSearch, onRenderItem = () => { }, userListProps }) 
 
     const [userSearchStatus, userSearchStatusActions] = useStatus({ isReady: true })
 
-    return <div className="d-flex flex-column gap-3 flex-grow-1">
+    return <div className="d-flex flex-column gap-5 flex-grow-1">
         <UsersSearchInput onSearch={onSearch} value={userSearch} onChange={setUserSearch}
             onLoading={() => userSearchStatusActions.setLoading()}
             onReady={(u) => { setUsers(u); userSearchStatusActions.setReady() }}
             onError={(err) => { console.log(err); userSearchStatusActions.setError() }} />
         <UserList users={users} status={userSearchStatus}
             onRenderItem={onRenderItem}
-            onEmpty={userSearch === "" ? <div className="d-flex flex-row justify-content-center align-items-center gap-2">
+            onEmpty={userSearch === "" ? <div className="d-flex flex-row justify-content-center align-items-center gap-3">
                 <Person className="size-2 fore-2" />
                 <p className="fore-2"><i>Mathing users will appear here...</i></p>
             </div> :
-                <div className="d-flex flex-row justify-content-center align-items-center gap-2">
+                <div className="d-flex flex-row justify-content-center align-items-center gap-3">
                     <PersonXFill className="size-2 fore-2" />
                     <p className="m-0 text-center text-center fore-2"><i>No users found...</i></p>
                 </div>
@@ -122,8 +122,8 @@ function UsersSearchList({ onSearch, onRenderItem = () => { }, userListProps }) 
 function UsersManager({ isAdmin, renderUserInSearch, renderUserInChat, users, onSearch }) {
     const [isSearchVisible, setSearchVisible] = useState(false)
 
-    return <div className='d-flex flex-column align-items-stretch gap-3'>
-        <div className="d-flex flex-row gap-2 card-1 align-items-center">
+    return <div className='d-flex flex-column align-items-stretch gap-5'>
+        <div className="d-flex flex-row gap-3 card-1 align-items-center">
             <span className="fs-110 fw-500 flex-grow-1">Users in chat: {users?.length}</span>
             {isAdmin && <Button onClick={() => setSearchVisible(p => !p)}>{isSearchVisible ? "Show users" : "Add users"}</Button>}
         </div>

@@ -1,0 +1,25 @@
+.chat-card {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-3);
+    padding: var(--spacing-3);
+    gap: var(--spacing-3);
+}
+
+.chat-card-subtitle-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-5);
+}
+
+.chat-card-subtitle {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    text-wrap: nowrap;
+    font-size: var(--font-size-80);
+}

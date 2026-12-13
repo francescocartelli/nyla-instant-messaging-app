@@ -10,7 +10,7 @@ import { InformationBox, SomethingWentWrong } from '@/components/Commons/Misc'
 import { PagesControl } from '@/components/Commons/PagesControl'
 import { PeopleChat, PersonChat } from '@/components/Icons'
 
-import { ChatCard, ChatCardSketeleton } from '@/components/Chats/Chats'
+import { ChatCard, ChatCardSketeleton } from '@/components/Chats/ChatCard'
 
 import chatAPI from '@/api/chatAPI'
 
@@ -68,21 +68,21 @@ function ChatsPage() {
 
 
 
-    return <div className="d-flex flex-column gap-3 mt-2 mb-2 align-self-stretch flex-grow-1">
-        <div className="d-flex flex-column gap-3 align-self-stretch flex-grow-1" style={{ position: 'relative' }}>
-            <div className="d-flex flex-row gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
-                <div className={`flex-row gap-2 ${selectedOption ? "hide-small" : "d-flex"}`}>
+    return <div className="d-flex flex-column gap-5 mt-3 mb-2 align-self-stretch flex-grow-1">
+        <div className="d-flex flex-column gap-5 align-self-stretch flex-grow-1" style={{ position: 'relative' }}>
+            <div className="d-flex flex-row gap-3" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
+                <div className={`flex-row gap-3 ${selectedOption ? "hide-small" : "d-flex"}`}>
                     <Button active={isGroupOption} aria-label={`${isGroupOption ? 'Hide' : 'Show'} the create new chat options`} onClick={() => toggleOptions("group")}><PlusCircleFill className="size-1" /></Button>
                     <Button active={isOrderOption} aria-label={`${isOrderOption ? 'Hide' : 'Show'} the chats sorting options`} onClick={() => toggleOptions("order")} disabled={chats.length < 2}><ArrowDownUp className="size-1" /></Button>
                     <Button active={isFilterOption} aria-label={`${isFilterOption ? 'Hide' : 'Show'} the chats filtering options`} onClick={() => toggleOptions("filter")} disabled={chats.length < 2}><Funnel className="size-1" /></Button>
                 </div>
                 <div className="flex-grow-1"></div>
                 <OptionsLayout option={selectedOption} options={{
-                    group: <div className="d-flex flex-row gap-2">
+                    group: <div className="d-flex flex-row gap-3">
                         <LinkButton aria-label='Create new direct chat' to="/people">Direct<PersonChat className="size-1" /></LinkButton>
                         <LinkButton aria-label='Create new group chat' to="/chats/new">Group<PeopleChat className="size-1" /></LinkButton>
                     </div>,
-                    order: <div className="d-flex flex-row gap-2 align-items-center">
+                    order: <div className="d-flex flex-row gap-3 align-items-center">
                         <span className="fore-2 text-nowrap"><i>Sorted by date: <b>{isAsc ? "ascending" : "descending"}</b></i></span>
                         <Button aria-label={`Sort in ${isAsc ? 'descending' : 'ascending'} order`} onClick={() => setAsc(p => !p)} disabled={chatsStatus.isLoading}>
                             {isAsc
@@ -90,16 +90,16 @@ function ChatsPage() {
                                 : <SortNumericDown className="size-1" />}
                         </Button>
                     </div>,
-                    filter: <div className="d-flex flex-row gap-2 align-items-center">
+                    filter: <div className="d-flex flex-row gap-3 align-items-center">
                         <span className="fore-2 text-nowrap"><i>Filtered chats:</i></span>
-                        <div className="d-flex flex-row gap-2 align-items-center">
+                        <div className="d-flex flex-row gap-3 align-items-center">
                             <Dropdown value={isGroup} options={chatsFilterDropdownOptions} onChange={onChatsFilterChange} disabled={chatsStatus.isLoading} style={{ minWidth: '7rem' }} />
                         </div>
                     </div>
                 }} />
                 {selectedOption && <Button aria-label='Close chats options' onClick={() => setSelectedOption(null)}><XCircleFill className="size-1" /></Button>}
             </div>
-            <div className="d-flex flex-column gap-3 flex-grow-1">
+            <div className="d-flex flex-column gap-5 flex-grow-1">
                 <StatusLayout status={chatsStatus}
                     loading={[...Array(10).keys()].map((i) => <ChatCardSketeleton key={`chat-skeleton-${i}`} />)}
                     ready={<>

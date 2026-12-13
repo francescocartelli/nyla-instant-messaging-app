@@ -40,8 +40,6 @@
 }
 
 .message-card-tag {
-    padding: 0.1rem 0.25rem;
+    padding: var(--spacing-1) var(--spacing-3);
     border-radius: var(--border-radius-2);
-    margin-top: -0.1rem;
-    margin-bottom: -0.1rem;
 }

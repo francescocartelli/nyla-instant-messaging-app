@@ -15,7 +15,7 @@ function Notification({ title, text, onClick, onClose, delay = 4000 }) {
         return () => clearTimeout(timeout)
     }, [delay])
 
-    return <div className='d-flex flex-row align-items-center card-1 gap-2 box-glow' onClick={() => { onClick(); onClose() }}>
+    return <div className='d-flex flex-row align-items-center card-1 gap-3 box-glow' onClick={() => { onClick(); onClose() }}>
         <InfoCircle className='fore-2 size-2 flex-shrink-0' />
         <div className='d-flex flex-column flex-grow-1' style={{ minWidth: 0 }}>
             <span className='fore-2 fs-80 text-truncate'>{title}</span>

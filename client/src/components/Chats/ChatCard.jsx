@@ -3,28 +3,28 @@ import { ChevronRight, ClockHistory, PeopleFill } from 'react-bootstrap-icons'
 import { LinkGhostButton } from '@/components/Commons/Buttons'
 import { PeopleChat, PersonChat } from '@/components/Icons'
 
-function ChatCard({ chat, relativeDateTime }) {
-    const spanClassname = "d-flex flex-row align-items-center text-nowrap fs-80 fore-2 gap-2"
+import './ChatCard.css'
 
-    return <div className="row-center card-1">
+export function ChatCard({ chat, relativeDateTime }) {
+    return <div className="chat-card">
         <div className="crd-icon-30">{chat.isGroup ? <PeopleChat className="size-2" /> : <PersonChat className="size-2" />}</div>
-        <div className="d-flex flex-column flex-grow-1 oveflow-hidden ellipsis gap-1">
+        <div className="d-flex flex-column flex-grow-1 oveflow-hidden ellipsis gap-2">
             <span className="fs-110">{chat.name}</span>
-            <div className="row-col-small align-items-start adaptive-gap-4-1">
-                <span className={spanClassname}><ClockHistory className="size-1 fore-2" /> <i>Last activity <b>{relativeDateTime}</b> ago</i></span>
-                {chat.isGroup && <span className={spanClassname}><PeopleFill className="size-1 fore-2" /> <i><b>{chat.nUsers}</b> users</i></span>}
+            <div className="chat-card-subtitle-row">
+                <span className="chat-card-subtitle fore-2 gap-3"><ClockHistory className="size-1 fore-2" /> <i>Last activity <b>{relativeDateTime}</b> ago</i></span>
+                {chat.isGroup && <span className="chat-card-subtitle fore-2 gap-3"><PeopleFill className="size-1 fore-2" /> <i><b>{chat.nUsers}</b> users</i></span>}
             </div>
         </div>
         <LinkGhostButton to={`/chats/${chat.id}`} aria-label={`Open "${chat.name}" chat`}><ChevronRight className="size-1" /></LinkGhostButton>
     </div>
 }
 
-function ChatCardSketeleton() {
-    return <div className="row-center card-1" style={{ opacity: 0.5 }}>
+export function ChatCardSketeleton() {
+    return <div className="row-center card-1 gap-5" style={{ opacity: 0.5 }}>
         <div className="skeleton skeleton-icon-round-3">_</div>
-        <div className="d-flex flex-column flex-grow-1 gap-2">
+        <div className="d-flex flex-column flex-grow-1 gap-3">
             <span className="skeleton skeleton-text fs-110">_</span>
-            <div className="d-flex flex-row align-items-center gap-2 fs-80">
+            <div className="d-flex flex-row align-items-center gap-3 fs-80">
                 <span className="skeleton skeleton-text">_</span>
                 <span className="skeleton skeleton-text">_</span>
             </div>
@@ -32,6 +32,3 @@ function ChatCardSketeleton() {
         <div className="skeleton skeleton-icon-squared-2">_</div>
     </div>
 }
-
-export { ChatCard, ChatCardSketeleton }
-

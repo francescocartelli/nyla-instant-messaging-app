@@ -18,7 +18,7 @@ const errorMessage = {
 }
 
 function DeleteAlert({ icon, title, description }) {
-    return <div className='d-flex flex-row align-items-center gap-2'>
+    return <div className='d-flex flex-row align-items-center gap-3'>
         {icon}
         <div className='d-flex flex-column'>
             <p className='m-0'><b>{title}</b></p>
@@ -34,8 +34,8 @@ export function DeleteAccountContainer({ onDelete, onDeleteSuccessful, accountDe
         message, deleteAccount
     } = useDeleteAccount(onDelete, onDeleteSuccessful, successMessage, errorMessage, accountDeletionTime)
 
-    return <form className="d-flex flex-column gap-3">
-        <div className="d-flex flex-row flex-wrap gap-3 align-items-center">
+    return <form className="d-flex flex-column gap-5">
+        <div className="d-flex flex-row flex-wrap gap-5 align-items-center">
             <p className="fore-1 fs-100 m-0 flex-grow-1">
                 Permanently remove your account and all associated resources.
                 This action cannot be undone.
@@ -45,8 +45,8 @@ export function DeleteAccountContainer({ onDelete, onDeleteSuccessful, accountDe
             </Button>
         </div>
         {isDeleting && <>
-            <div className="d-flex flex-column gap-2">
-                <div className="d-flex flex-row align-items-center gap-2">
+            <div className="d-flex flex-column gap-3">
+                <div className="d-flex flex-row align-items-center gap-3">
                     <ExclamationCircle className="fore-danger" size="1.5em" />
                     <b className="fore-1 fs-100 fw-600">
                         Confirm account deletion
@@ -60,7 +60,7 @@ export function DeleteAccountContainer({ onDelete, onDeleteSuccessful, accountDe
                     Are you sure you want to continue?
                 </b>
             </div>
-            <div className="d-flex flex-row w-100 gap-2">
+            <div className="d-flex flex-row w-100 gap-3">
                 <Button className="flex-grow-1" disabled={!deleteStatus.isReady || isDeleteAccountDisabled} onClick={deleteAccount}>
                     Delete permanently <Check2Circle className="fore-danger" size="1.5em" />
                 </Button>

@@ -1,11 +1,11 @@
 .push-wrapper {
     position: absolute;
-    margin-top: 0.5em;
+    margin-top: var(--border-radius-3);
     z-index: 1000;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0.5em;
+    gap: var(--spacing-3);
     height: 0;
 }
 

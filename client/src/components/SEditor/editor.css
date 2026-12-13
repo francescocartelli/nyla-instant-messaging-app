@@ -16,10 +16,10 @@
     flex-direction: row;
     top: 0;
     width: 100%;
-    gap: 0.25rem;
+    gap: var(--spacing-3);
     z-index: 100;
     overflow-x: auto;
-    margin-bottom: 1rem;
+    margin-bottom: var(--border-radius-5);
     height: 100%;
 }
 

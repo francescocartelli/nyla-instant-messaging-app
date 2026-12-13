@@ -31,8 +31,8 @@ function SettingsPage({ user, setUser }) {
         navigate('/')
     }, redirectTime)
 
-    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-4 mt-4">
-        <div className="d-flex flex-column gap-2 mb-2">
+    return <div className="d-flex flex-column flex-grow-1 align-self-stretch gap-6 mt-6">
+        <div className="d-flex flex-column gap-3 mb-2">
             <Title>Profile Settings</Title>
             <p className="fore-1 fs-100 m-0">
                 Manage your personal information, account credentials, and profile preferences.

@@ -40,7 +40,7 @@ function UserInChat({ user, onAdd, onRemove, onAdmin, onLeave, isSelf, isSelecte
         ]
 
     return <UserCard user={user} badges={<UserBadges isSelf={isSelf} isAdmin={user.isAdmin} />}>
-        <div className={`d-flex flex-grow-1 justify-content-end gap-2 align-items-center`}>
+        <div className={`d-flex flex-grow-1 justify-content-end gap-3 align-items-center`}>
             {isLoading ? <Button disabled><Hourglass className="fore-2 size-1" /></Button> : <MoreOptions buttons={buttons} />}
         </div>
     </UserCard>
@@ -83,10 +83,10 @@ function ExistingChatBasicSettings({ chat, setChat, isAdmin, close }) {
     }
 
     return <BasicSettings title="Settings:" close={close} isGroup={chat.isGroup}>
-        {chat.isGroup && <div className="d-flex flex-row gap-2 align-items-center">
+        {chat.isGroup && <div className="d-flex flex-row gap-3 align-items-center">
             <Text className="flex-grow-1" placeholder="Group name..." disabled={!isEditingChat} value={chatName} onChange={ev => setChatName(ev.target.value)} />
             {isAdmin && <div>{isEditingChat ?
-                <div className="d-flex flex-row gap-2">
+                <div className="d-flex flex-row gap-3">
                     <Button aria-label='Cancel new chat name' disabled={chatNameStatus.isLoading} onClick={onClickCancelEditChatName}><XCircle className="size-1" /></Button>
                     <Button aria-label='Confirm new chat name' disabled={chatNameStatus.isLoading} onClick={onClickConfirmEditChatName}><Check2 className="size-1" /></Button>
                 </div> : <Button aria-label='Edit chat name' onClick={() => setEditingChat(true)}><Pencil className="size-1" /></Button>
@@ -119,7 +119,7 @@ function ChatEditor({ user, chat, setChat, users, areUsersLoading, setUsers, clo
 
     const isAdvanceSettingVisible = useMemo(() => isAdmin || !chat.isGroup, [isAdmin, chat])
 
-    return <div className="d-flex flex-column flex-grow-1 gap-5 mb-1">
+    return <div className="d-flex flex-column flex-grow-1 gap-7 mb-2">
         <ExistingChatBasicSettings chat={chat} setChat={setChat} isAdmin={isAdmin} close={close} />
         {areUsersLoading ? <LoadingAlert /> : <>
             {chat.isGroup && <ExistingChatUsersManager user={user} users={users} isAdmin={isAdmin}

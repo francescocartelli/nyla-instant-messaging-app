@@ -15,7 +15,7 @@ function SectionTitle({ children }) {
 }
 
 function SettingSection({ title, children, footer }) {
-    return <div className="d-flex flex-column align-items-stretch gap-3">
+    return <div className="d-flex flex-column align-items-stretch gap-5">
         <SectionTitle>{title}</SectionTitle>
         {children}
         <p className="fore-2 fs-80 m-0">{footer}</p>
@@ -49,7 +49,7 @@ function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onS
 
     const onEditClick = () => setEditing(true)
 
-    return <form className="d-flex flex-row gap-2 align-items-center">
+    return <form className="d-flex flex-row gap-3 align-items-center">
         <div className="flex-grow-1">
             {setting}
         </div>

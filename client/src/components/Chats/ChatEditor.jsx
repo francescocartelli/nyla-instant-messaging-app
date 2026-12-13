@@ -19,7 +19,7 @@ function UserBadges({ isSelf, isAdmin }) {
 }
 
 function BasicSettings({ title, close, isGroup, children }) {
-    return <div className="d-flex flex-column card-1 gap-2">
+    return <div className="d-flex flex-column card-1 gap-3">
         <div className="d-flex flex-row align-items-center">
             <span className="fs-110 fw-500 flex-grow-1">{title}</span>
             <Button aria-label='Close' className="circle" onClick={close}><X className="size-1" /></Button>
@@ -45,18 +45,18 @@ function AdvancedSettings({ deleteChat }) {
         setDeletingChat(false)
     }, [isAdvancedSettings])
 
-    return <div className="d-flex flex-column card-1 gap-2 ">
+    return <div className="d-flex flex-column card-1 gap-3 ">
         <StatusLayout status={deleteStatus}
             loading={<LoadingAlert />}
             ready={<>
-                <div className="d-flex flex-row gap-2 align-items-center">
+                <div className="d-flex flex-row gap-3 align-items-center">
                     <span className="fs-110 fw-500 flex-grow-1">Advanced Settings:</span>
                     <Button aria-label={`${isAdvancedSettings ? 'Collapse' : 'Expand'} advanced settings`} onClick={toggleAdvandedSettings}>{isAdvancedSettings ?
                         <ChevronUp className="size-1" /> :
                         <ChevronDown className="size-1" />}
                     </Button>
                 </div>
-                {isAdvancedSettings && <div className="d-flex flex-row gap-2">
+                {isAdvancedSettings && <div className="d-flex flex-row gap-3">
                     {isDeletingChat ? <>
                         <Button className="flex-grow-1" onClick={() => onDeleteChat()}>Confirm <Check className="fore-danger size-1" /></Button>
                         <Button className="flex-grow-1" onClick={() => setDeletingChat(false)}>Cancel <X className="size-1" /></Button>

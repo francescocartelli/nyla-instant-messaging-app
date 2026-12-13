@@ -36,7 +36,7 @@
     align-items: center;
     color: var(--text-secondary);
     padding: var(--border-radius-3) var(--border-radius-5);
-    gap: var(--border-radius-3);
+    gap: var(--spacing-3);
     text-decoration: none;
     border: none;
     border-radius: var(--border-radius-3);
@@ -97,10 +97,6 @@
     flex-direction: row;
 }
 
-.gap-3-adaptive {
-    gap: 0.5em;
-}
-
 .nav-item-options {
     position: absolute;
     top: 4em;
@@ -127,11 +123,7 @@
 
     .nav-gap {
         flex-grow: 0;
-        margin-bottom: 1em;
-    }
-
-    .gap-3-adaptive {
-        gap: 0.5em;
+        margin-bottom: var(--border-radius-5);
     }
 
     .nav-item-options {

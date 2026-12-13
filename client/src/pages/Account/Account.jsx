@@ -37,9 +37,9 @@ function LoginTab({ signinSuccessful }) {
 
     const isLoginButtonDisabled = useMemo(() => !userIdentifier || !password || loginStatus.isLoading, [userIdentifier, password, loginStatus])
 
-    return <form className="d-flex align-self-stretch flex-column gap-3" onSubmit={onSubmit}>
-        {message && <div className="card-1 warning fs-80 p-2"><span><i>{message}</i></span></div>}
-        <div className="d-flex flex-column gap-2">
+    return <form className="d-flex align-self-stretch flex-column gap-5" onSubmit={onSubmit}>
+        {message && <div className="card-1 warning fs-80 p-3"><span><i>{message}</i></span></div>}
+        <div className="d-flex flex-column gap-3">
             <EmailInput value={userIdentifier} onChange={ev => setUserIdentifier(ev.target.value)} />
             <PasswordInput value={password} onChange={ev => setPassword(ev.target.value)} />
         </div>
@@ -85,9 +85,9 @@ function RegistrationTab({ signupSuccessful }) {
         email.isInvalid || !registrationStatus.isReady,
         [username, password, passwordRepeat, email])
 
-    return <form className="d-flex flex-column align-self-stretch gap-3" onSubmit={onRegister}>
-        {message && <div className="card-1 warning fs-80 p-2"><span><i>{message}</i></span></div>}
-        <div className="d-flex flex-column gap-2">
+    return <form className="d-flex flex-column align-self-stretch gap-5" onSubmit={onRegister}>
+        {message && <div className="card-1 warning fs-80 p-3"><span><i>{message}</i></span></div>}
+        <div className="d-flex flex-column gap-3">
             <UsernameRegistration value={username.value} onChange={ev => username.setValue(ev.target.value)} isTaken={username.isRemoteInvalid} checkStatus={username.checkStatus} isInvalid={username.isInvalid} />
             <EmailRegistration value={email.value} onChange={ev => email.setValue(ev.target.value)} isInvalid={email.isInvalid} />
             <PasswordRegistration value={password.value} onChange={ev => password.setValue(ev.target.value)} isInvalid={password.isInvalid} />
@@ -112,13 +112,13 @@ function AccountPage({ setUser }) {
         navigate("/")
     }
 
-    return <div className="d-flex flex-column align-self-center gap-2 align-items-center flex-grow-1 justify-content-center p-0 max-w-300">
+    return <div className="d-flex flex-column align-self-center gap-3 align-items-center flex-grow-1 justify-content-center p-0 max-w-300">
         <div style={{ marginTop: "-5em" }} className="align-self-center"><Logo fontSize={64} /></div>
         <TabsLayout>
             <div title={<>Sign In <BoxArrowInRight className="size-1" /></>}><LoginTab signinSuccessful={onSignSuccess} /></div>
             <div title={<>Sign Up <PersonPlusFill className="size-1" /></>}><RegistrationTab signupSuccessful={onSignSuccess} /></div>
         </TabsLayout>
-        <GoogleSignInLink className="mt-4" href={`${import.meta.env.VITE_PROXY_URL}${googleAuthenticateEndpoint()}`} />
+        <GoogleSignInLink className="mt-6" href={`${import.meta.env.VITE_PROXY_URL}${googleAuthenticateEndpoint()}`} />
     </div>
 }
 

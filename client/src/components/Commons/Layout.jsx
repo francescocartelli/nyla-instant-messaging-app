@@ -23,7 +23,7 @@ function MoreOptions({ buttons }) {
     const requireExpanded = useMemo(() => buttons.length > 1, [buttons])
     const isVisible = useMemo(() => !requireExpanded || isExpanded, [requireExpanded, isExpanded])
 
-    return <div className='d-flex flex-row gap-1 align-items-center'>
+    return <div className='d-flex flex-row gap-2 align-items-center'>
         {isVisible && buttons}
         {requireExpanded && <Button onClick={toggleExpansion}>
             {isExpanded ? <ChevronRight className="fore-2 size-1" /> : <ThreeDotsVertical className="fore-2 size-1" />}

@@ -13,7 +13,12 @@ export function TabsLayout({ children }) {
     const [selected, setSelected] = useState(0)
 
     return <>
-        <div className="tabs-layout card-1 p-0" role="tablist">
+        <div className="tabs-layout card-1 p-0" role="tablist"
+            style={{
+                '--indicator-width': `${100 / children.length}%`,
+                '--indicator-offset': `${selected * 100}%`
+            }}>
+            <div className="tabs-indicator" />
             {children.map((child, i) => (
                 <Tab key={i} onClick={() => setSelected(i)} isActive={i === selected}
                     role="tab" aria-selected={i === selected} tabIndex={0}>

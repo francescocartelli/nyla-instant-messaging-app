@@ -21,11 +21,11 @@ function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete
         return unsubDeleteChat
     }, [onDeleteChatSubscription, onChatDelete])
 
-    return <div className="d-flex flex-row card-1 align-items-center gap-2" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
+    return <div className="d-flex flex-row card-1 align-items-center gap-3" style={{ position: 'sticky', top: '5rem', zIndex: 100 }}>
         <StatusLayout status={chatStatus}
             loading={<>
                 <div className="skeleton skeleton-icon-round-2"></div>
-                <div className="d-flex flex-column flex-grow-1 gap-1">
+                <div className="d-flex flex-column flex-grow-1 gap-2">
                     <span className="fs-110 skeleton skeleton-text">_</span>
                     <span className="fs-80 skeleton skeleton-text">_</span>
                 </div>
@@ -33,7 +33,7 @@ function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete
             ready={<>
                 {chat.isGroup ? <PeopleChat className="size-2" /> : <PersonChat className="size-2" />}
                 <div className="d-flex flex-column flex-grow-1">
-                    <span className="fs-110 fw-500">{chat.chatName}</span>
+                    <span className="fs-110 fw-500 gap-3">{chat.chatName}</span>
                     {chat.isGroup && <span className="fs-80 fore-2">{`${chat.nUsers} users`}</span>}
                 </div>
                 <Button className="circle" onClick={onOpenChatEditor}><ThreeDotsVertical className="size-1" /></Button></>}

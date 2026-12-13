@@ -3,13 +3,13 @@
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 0.5em;
+    gap: var(--spacing-3);
     text-transform: uppercase;
     font-weight: 600;
     font-size: 0.9rem;
     background-color: var(--color-surface);
     border-radius: var(--border-radius-3);
-    padding: 0.5em;
+    padding: var(--spacing-3);
     color: var(--text-secondary);
     border: 1px solid var(--color-border);
     transition:

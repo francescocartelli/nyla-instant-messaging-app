@@ -1,49 +1,97 @@
+:root {
+    /* FONT SIZES */
+    --font-size-60: 0.6rem;
+    --font-size-70: 0.7rem;
+    --font-size-80: 0.8rem;
+    --font-size-90: 0.9rem;
+    --font-size-100: 1rem;
+    --font-size-110: 1.1rem;
+    --font-size-120: 1.2rem;
+    --font-size-130: 1.3rem;
+    --font-size-140: 1.4rem;
+    --font-size-150: 1.5rem;
+    --font-size-160: 1.6rem;
+    --font-size-170: 1.7rem;
+    --font-size-180: 1.8rem;
+    --font-size-190: 1.9rem;
+    --font-size-200: 2rem;
+
+    /* HEADING SIZES */
+    --heading-size-1: 2.5rem;
+    --heading-size-2: 2rem;
+    --heading-size-3: 1.75rem;
+    --heading-size-4: 1.5rem;
+    --heading-size-5: 1.25rem;
+    --heading-size-6: 1rem;
+
+    /* FONT WEIGHTS */
+    --font-weight-300: 300;
+    --font-weight-400: 400;
+    --font-weight-500: 500;
+    --font-weight-600: 600;
+    --font-weight-700: 700;
+    --font-weight-800: 800;
+    --font-weight-900: 900;
+
+    /* LINE HEIGHTS */
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    /* SPACING */
+    --heading-margin-bottom: 0.5rem;
+}
+
 /* =========================================
-    SIZES
-    ========================================= */
-
-.fs-60 {
-    font-size: 0.6em;
-}
-
-.fs-70 {
-    font-size: 0.7em;
-}
-
-.fs-80 {
-    font-size: 0.8em;
-}
-
-.fs-110 {
-    font-size: 1.1em;
-}
-
-.fs-120 {
-    font-size: 1.2em;
-}
-
-/* =========================================
-    WEIGHTS
-    ========================================= */
-
-.fw-500 {
-    font-weight: 500;
-}
-
-.fw-600 {
-    font-weight: 600;
-}
-
-.fw-800 {
-    font-weight: 800;
-}
-
-/* =========================================
-   ALIGNMENT
+   FONT SIZES
    ========================================= */
+
+.fs-60  { font-size: var(--font-size-60); }
+.fs-70  { font-size: var(--font-size-70); }
+.fs-80  { font-size: var(--font-size-80); }
+.fs-90  { font-size: var(--font-size-90); }
+.fs-100 { font-size: var(--font-size-100); }
+.fs-110 { font-size: var(--font-size-110); }
+.fs-120 { font-size: var(--font-size-120); }
+.fs-130 { font-size: var(--font-size-130); }
+.fs-140 { font-size: var(--font-size-140); }
+.fs-150 { font-size: var(--font-size-150); }
+.fs-160 { font-size: var(--font-size-160); }
+.fs-170 { font-size: var(--font-size-170); }
+.fs-180 { font-size: var(--font-size-180); }
+.fs-190 { font-size: var(--font-size-190); }
+.fs-200 { font-size: var(--font-size-200); }
+
+/* =========================================
+   FONT WEIGHTS
+   ========================================= */
+
+.fw-300 { font-weight: var(--font-weight-300); }
+.fw-400 { font-weight: var(--font-weight-400); }
+.fw-500 { font-weight: var(--font-weight-500); }
+.fw-600 { font-weight: var(--font-weight-600); }
+.fw-700 { font-weight: var(--font-weight-700); }
+.fw-800 { font-weight: var(--font-weight-800); }
+.fw-900 { font-weight: var(--font-weight-900); }
+
+/* =========================================
+   ALIGNMENT & TEXT UTILITIES
+   ========================================= */
+
+.text-left {
+    text-align: left !important;
+}
 
 .text-center {
     text-align: center !important;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-justify {
+    text-align: justify !important;
 }
 
 .text-nowrap {
@@ -74,57 +122,53 @@ h3,
 h4,
 h5,
 h6 {
-    line-height: 1.2;
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-500);
+    margin-bottom: var(--heading-margin-bottom);
+}
+
+h1 {
+    font-size: var(--heading-size-1) !important;
+    line-height: var(--line-height-tight) !important;
+    font-weight: var(--font-weight-500) !important;
+}
+
+h2 {
+    font-size: var(--heading-size-2) !important;
+    line-height: var(--line-height-tight) !important;
+    font-weight: var(--font-weight-500) !important;
+}
+
+h3 {
+    font-size: var(--heading-size-3) !important;
+    line-height: var(--line-height-tight) !important;
+    font-weight: var(--font-weight-500) !important;
+}
+
+h4 {
+    font-size: var(--heading-size-4) !important;
+    line-height: var(--line-height-tight) !important;
+    font-weight: var(--font-weight-500) !important;
+}
+
+h5 {
+    font-size: var(--heading-size-5) !important;
+    line-height: var(--line-height-tight) !important;
+    font-weight: var(--font-weight-500) !important;
+}
+
+h6 {
+    font-size: var(--heading-size-6) !important;
+    line-height: var(--line-height-tight) !important;
+    font-weight: var(--font-weight-500) !important;
 }
 
 p {
     overflow-wrap: break-word;
-    line-height: 1.5;
+    line-height: var(--line-height-normal);
 }
 
 a {
     color: inherit;
     text-decoration: none;
-}
-
-h1 {
-    font-size: 2.5rem !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
-}
-
-h2 {
-    font-size: 2rem !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
-}
-
-h3 {
-    font-size: 1.75rem !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
-}
-
-h4 {
-    font-size: 1.5rem !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
-}
-
-h5 {
-    font-size: 1.25rem !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
-}
-
-h6 {
-    font-size: 1rem !important;
-    font-weight: 500 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 0.5rem !important;
 }

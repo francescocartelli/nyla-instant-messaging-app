@@ -28,9 +28,9 @@ function UsersSearchPage({ user }) {
             .catch(err => { console.log(err); redirectStatusActions.setError() })
     }
 
-    return <div className="d-flex flex-grow-1 align-self-stretch mt-2 mb-2">
+    return <div className="d-flex flex-grow-1 align-self-stretch mt-3 mb-2">
         <UsersSearchList userListProps={{ length: 10 }} onSearch={userAPI.getUsers} onRenderItem={(u) => <UserCard key={u.id} user={u}>
-            <div className="d-flex flex-grow-1 justify-content-end gap-2">
+            <div className="d-flex flex-grow-1 justify-content-end gap-3">
                 {user.id === u.id ?
                     <div className="card-2"><p className="fore-2 m-0">You</p></div> :
                     <Button aria-label={`Open ${user.username} chat`} disabled={redirectStatus.isLoading} onClick={() => onClickOpenChat(u)}><Chat className="size-1" /></Button>}

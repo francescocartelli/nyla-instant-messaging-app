@@ -67,7 +67,7 @@ function ChatPage({ user }) {
     const onUpdateSubscription = callback => subscribe(channelTypes.updatedMessageInChat(id), callback)
     const onDeleteMessageSubscription = callback => subscribe(channelTypes.deleteMessageInChat(id), callback)
 
-    return <div className="d-flex flex-column flex-grow-1 align-self-stretch mt-2 gap-3">
+    return <div className="d-flex flex-column flex-grow-1 align-self-stretch mt-3 gap-5">
         <Routes>
             <Route path='/editor' element={<ChatEditor id={id} user={user} chat={chat} setChat={setChat} users={users} areUsersLoading={userStatus.isLoading} setUsers={setUsers} close={onCloseChatEditor} />} />
             <Route index element={
