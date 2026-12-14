@@ -3,23 +3,22 @@
 	"version": "1.0.0",
 	"description": "Root workspace configuration for managing shared dependencies",
 	"scripts": {
-		"dev": "concurrently \"npm run dev -w client\" \"npm run dev -w server-ws\" \"npm run dev -w server-api\"",
-		"dev:client": "npm run dev -w client",
-		"dev:server-api": "npm run dev -w server-api",
-		"dev:server-ws": "npm run dev -w server-ws",
+		"dev": "concurrently \"npm run dev -w apps/client\" \"npm run dev -w apps/server-ws\" \"npm run dev -w apps/server-api\"",
+		"dev:client": "npm run dev -w apps/client",
+		"dev:server-api": "npm run dev -w apps/server-api",
+		"dev:server-ws": "npm run dev -w apps/server-ws",
 		"build": "concurrently \"npm run build:client\" \"npm run build:server-ws\" \"npm run build:server-api\"",
-		"build:server-api": "npm run build -w server-api",
-		"build:server-ws": "npm run build -w server-ws",
+		"build:client": "npm run build -w apps/client",
+		"build:server-api": "npm run build -w apps/server-api",
+		"build:server-ws": "npm run build -w apps/server-ws",
 		"start": "concurrently \"npm run start:client\" \"npm run start:server-ws\" \"npm run start:server-api\"",
-		"start:client": "npm run start -w client",
-		"start:server-api": "npm run start -w server-api",
-		"start:server-ws": "npm run start -w server-ws",
-		"test": "concurrently \"npm run test -w server-api\""
+		"start:client": "npm run start -w apps/client",
+		"start:server-api": "npm run start -w apps/server-api",
+		"start:server-ws": "npm run start -w apps/server-ws",
+		"test": "concurrently \"npm run test -w apps/server-api\""
 	},
 	"workspaces": [
-		"client",
-		"server-api",
-		"server-ws"
+		"apps/*"
 	],
 	"repository": {
 		"type": "git",

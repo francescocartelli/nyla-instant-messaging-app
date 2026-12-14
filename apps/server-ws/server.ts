@@ -4,14 +4,14 @@ import { WebSocketServer, type WebSocket } from 'ws'
 
 dotenv.config()
 
-import { connect, subscribe, unsubscribe } from './config/Mq.js'
+import { connect, subscribe, unsubscribe } from './config/Mq.ts'
 
-import createGetCurrentUser from './services/User.js'
+import createGetCurrentUser from './services/User.ts'
 
-import { getChannel } from './utilities/Channels.js'
+import { getChannel } from './utilities/Channels.ts'
 import createConnectionManager from './utilities/ConnectionManager.ts'
-import { jwtTCookieHeader } from './utilities/CookieJWT.js'
-import createLogger from './utilities/Logger.js'
+import { jwtTCookieHeader } from './utilities/CookieJWT.ts'
+import createLogger from './utilities/Logger.ts'
 
 const logger = createLogger(process.env.LOGGING_LEVEL as string)
 
