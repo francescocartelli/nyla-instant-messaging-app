@@ -1,4 +1,3 @@
-
 name: Server Tests
 
 on:
@@ -6,7 +5,7 @@ on:
     branches:
       - '**'
     paths:
-      - 'server-api/**'
+      - 'apps/server-api/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/server-api-tests.yml'
@@ -43,7 +42,7 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm test --workspace=api-server
+        run: npm test -w apps/server-api
         env:
           NODE_ENV: test
           LOG_LEVEL: debug
