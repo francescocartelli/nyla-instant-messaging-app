@@ -1,0 +1,45 @@
+.message-card {
+    position: relative;
+    border-radius: var(--border-radius-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    padding: var(--spacing-4);
+    padding-top: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
+    min-width: 10rem !important;
+    width: fit-content;
+    max-width: 60%;
+    max-width: 480px;
+}
+
+.message-card-top-rounded {
+    padding-top: var(--spacing-3);
+    border-top-left-radius: var(--border-radius-5) !important;
+    border-top-right-radius: var(--border-radius-5) !important;
+}
+
+.message-card-bottom-rounded {
+    padding-bottom: var(--spacing-3);
+}
+
+.message-card-bottom-rounded.align-self-start {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: var(--border-radius-5) !important;
+}
+
+.message-card-bottom-rounded.align-self-end {
+    border-bottom-left-radius: var(--border-radius-5) !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+@media only screen and (max-width: 600px) {
+    .message-card {
+        width: fit-content;
+        max-width: 80%;
+    }
+}
+
+.message-card-tag {
+    padding: var(--spacing-1) var(--spacing-3);
+    border-radius: var(--border-radius-2);
+}

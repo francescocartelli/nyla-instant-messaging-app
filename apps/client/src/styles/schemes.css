@@ -1,0 +1,92 @@
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--color-primary: #dce3eb;
+		--color-secondary: #c33de0;
+
+		--color-success: #1684e8;
+		--color-danger: #ed4829;
+		--color-warning: #d99532;
+		--color-info: #268de5;
+
+		--color-bg: #f4f6f9;
+		--color-bg-subtle: #e5e9ef;
+
+		--color-surface: #ffffff;
+		--color-surface-hover: #eaf0f6;
+		--color-surface-active: #dce5ef;
+
+		--color-border: #c2ccd8;
+		--color-border-hover: #8797aa;
+		--color-border-active: #657b95;
+		--color-border-highlight: #a4b3c5;
+		--color-border-subtle: #dce2e9;
+		--color-border-warning: #d9953280;
+		--color-border-secondary: #d779ea;
+		--color-border-danger: #ed482980;
+		--color-border-success: #1684e880;
+
+		--text-primary: #171c24;
+		--text-primary-hover: #315e91;
+		--text-secondary: #566476;
+		--text-secondary-hover: #3479bd;
+		--text-tertiary: #788596;
+		--text-inverse: #ffffff;
+
+		--color-neutral-1: hsl(215, 15%, 20%);
+		--color-neutral-2: hsl(215, 15%, 5%);
+		--color-neutral-3: #0000000a;
+		--color-neutral-4: #00000005;
+
+		--shadow-1:
+			0 1px 0 rgba(30, 40, 55, 0.06),
+			0 8px 18px rgba(41, 48, 59, 0.1),
+			0 0 32px rgba(195, 61, 224, 0.08);
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-primary: #24282d;
+		--color-secondary: #d04aeb;
+
+		--color-success: #35a0ff;
+		--color-danger: #ff5b3e;
+		--color-warning: #f0ad45;
+		--color-info: #4aa7ff;
+
+		--color-bg: #171819;
+		--color-bg-subtle: #202326;
+
+		--color-surface: #24272b;
+		--color-surface-hover: #2e3237;
+		--color-surface-active: #393f46;
+
+		--color-border: #383d43;
+		--color-border-hover: #5b636d;
+		--color-border-active: #737e8b;
+		--color-border-highlight: #4d555e;
+		--color-border-subtle: #2b2f33;
+		--color-border-warning: #f0ad4580;
+		--color-border-secondary: #d779ea;
+		--color-border-danger: #ff5b3e80;
+		--color-border-success: #35a0ff80;
+
+		--text-primary: #f2f4f7;
+		--text-primary-hover: #ffffff;
+		--text-secondary: #adb5bf;
+		--text-secondary-hover: #d5dce5;
+		--text-tertiary: #858e99;
+		--text-inverse: #171819;
+
+		--color-neutral-1: hsl(215, 10%, 82%);
+		--color-neutral-2: hsl(215, 10%, 96%);
+		--color-neutral-3: #ffffff0a;
+		--color-neutral-4: #ffffff05;
+
+		--shadow-1:
+			0 1px 0 rgba(0, 0, 0, 0.35),
+			0 8px 18px rgba(0, 0, 0, 0.45),
+			0 0 32px rgba(150, 186, 219, 0.14);
+	}
+}

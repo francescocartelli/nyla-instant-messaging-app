@@ -1,0 +1,77 @@
+.editor-wrapper {
+    position: relative;
+    width: 100%;
+    height: fit-content;
+    padding: var(--border-radius-3);
+    border-radius: var(--border-radius-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    min-width: 0;
+    min-height: 3.5rem;
+}
+
+.toolbar-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    top: 0;
+    width: 100%;
+    gap: var(--spacing-3);
+    z-index: 100;
+    overflow-x: auto;
+    margin-bottom: var(--border-radius-5);
+    height: 100%;
+}
+
+.content-editor {
+    outline: none;
+    width: 100%;
+}
+
+@media only screen and (max-width: 600px) {
+    .content-editor:not(:read-only) {
+        font-size: 16px;
+    }
+}
+
+.content-editor p {
+    margin: 0;
+}
+
+.editor-overlay {
+    overflow: auto;
+    max-height: 15rem;
+}
+
+.editor-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    background-color: transparent;
+    color: var(--text-secondary);
+    border-radius: var(--border-radius-4);
+    max-width: var(--spacing-7);
+    max-height: var(--spacing-7);
+    aspect-ratio: 1;
+    transition: 0.2s;
+}
+
+.editor-button:hover {
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-subtle);
+    color: var(--text-secondary-hover);
+}
+
+.editor-button.active, .editor-button.active:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--text-primary);
+}
+
+.toolbar-absolute {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    z-index: 100;
+}

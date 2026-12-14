@@ -1,0 +1,218 @@
+.footer {
+    width: 100%;
+    padding: 4rem var(--spacing-7) var(--spacing-6);
+    background: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--spacing-7);
+    padding-bottom: var(--spacing-7);
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    max-width: 320px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-color);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.05em;
+    text-decoration: none;
+}
+
+.footer-description {
+    max-width: 280px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+}
+
+.footer-source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.footer-source-link:hover {
+    background: var(--hover-color);
+    border-color: var(--text-muted);
+}
+
+.footer-source-link svg:last-child {
+    margin-left: 0.25rem;
+    color: var(--text-muted);
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.footer-column h6 {
+    margin: 0 0 0.5rem;
+    color: var(--text-color);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.footer-column a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: var(--text-color);
+}
+
+.footer-column a svg {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+.footer-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.footer-bottom {
+    padding-top: 1.5rem;
+}
+
+.footer-credits {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.footer-copyright,
+.footer-made {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    white-space: nowrap;
+}
+
+.footer-made {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.footer-made svg {
+    color: var(--accent-color);
+    font-size: 0.75rem;
+}
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.footer-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--text-color);
+    border-color: var(--text-muted);
+    background: var(--hover-color);
+}
+
+.footer-socials svg {
+    font-size: 0.875rem;
+}
+
+@media (max-width: 768px) {
+    .footer-main {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: var(--spacing-5);
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        padding: 1.25rem var(--spacing-4) 1rem;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        gap: 0.75rem;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-column {
+        gap: 0.75rem;
+    }
+
+    .footer-credits {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .footer-socials a {
+        border: none;
+        background: transparent;
+    }
+
+    .footer-socials a:hover {
+        background: var(--hover-color);
+    }
+
+    .footer-made {
+        font-size: var(--fs-70);
+    }
+}
