@@ -8,9 +8,11 @@ import { usernameReg } from '@/constants/regs'
 
 import { Text } from '@/components/Commons/Inputs'
 import { FullPageContainer } from '@/components/Commons/Layout'
+import { PageHeading } from '@/components/Commons/PageHeading'
+import { Accordion } from '@/components/Commons/Accordion'
 
 import { DeleteAccountContainer } from '@/components/Settings/DeleteAccountContainer'
-import { SettingSection, SettingSubmitWrapper, Title } from '@/components/Settings/Settings'
+import { SettingSubmitWrapper } from '@/components/Settings/SettingSubmitWrapper'
 
 import { EmailRegistration, PasswordRegistration, RepeatPassword, UsernameRegistration } from '@/components/Account/Account'
 
@@ -37,13 +39,9 @@ function SettingsPage({ user, setUser }) {
 
     return <div className="d-flex flex-column align-self-stretch gap-6">
         <FullPageContainer className="d-flex flex-column flex-grow-1 align-self-stretch gap-6 mt-6 mb-6">
-            <div className="d-flex flex-column gap-2 mb-3">
-                <Title>Profile Settings</Title>
-                <p className="fore-1 m-0 settings-description">
-                    Manage your personal information, account credentials, and profile preferences.
-                </p>
-            </div>
-            <SettingSection title="Bio"
+            <PageHeading title="Profile Settings"
+                subtitle="Manage your personal information, account credentials, and profile preferences." />
+            <Accordion title="Bio"
                 icon={Person}
                 description="Introduce yourself with a short personal description."
                 footer="Your bio will be visible to other users who visit your profile."
@@ -55,8 +53,8 @@ function SettingsPage({ user, setUser }) {
                     onSubmit={bio => userAPI.updateUser(user.id, { bio })}
                     onSuccess={bio => setUser(p => ({ ...p, bio }))}
                     onRenderSetting={({ isInvalid, ...props }) => <Text placeholder="Your personal bio..." {...props} />} />
-            </SettingSection>
-            <SettingSection title="Username"
+            </Accordion>
+            <Accordion title="Username"
                 icon={PersonBadge}
                 description="Choose a unique username to identify your account."
                 footer="Changing your username will also change your sign-in credentials.">
@@ -68,16 +66,16 @@ function SettingsPage({ user, setUser }) {
                     onSuccess={username => setUser(p => ({ ...p, username }))}
                     onRenderSetting={props =>
                         <UsernameRegistration placeholder="Your username..." {...props} isTaken={usernameValidation.isRemoteInvalid} checkStatus={usernameValidation.checkStatus} />} />
-            </SettingSection>
-            <SettingSection title="Password"
+            </Accordion>
+            <Accordion title="Password"
                 icon={Lock}
                 description="Manage the password associated with your account."
                 footer="Password changes are currently unavailable.">
                 <SettingSubmitWrapper
                     editDisabled={true}
                     onRenderSetting={props => <EmailRegistration {...props} />} />
-            </SettingSection>
-            <SettingSection title="Email"
+            </Accordion>
+            <Accordion title="Email"
                 icon={Envelope}
                 description="Manage the email address linked to your account."
                 footer="Email changes are currently unavailable.">
@@ -87,13 +85,13 @@ function SettingsPage({ user, setUser }) {
                         <PasswordRegistration {...props} />
                         <RepeatPassword {...props} />
                     </>} />
-            </SettingSection>
-            <SettingSection title="Delete Account"
+            </Accordion>
+            <Accordion title="Delete Account"
                 icon={Trash}
                 description="Permanently remove your account and its associated information."
                 footer="This action cannot be undone.">
                 <DeleteAccountContainer onDelete={userAPI.deleteUser} onDeleteSuccessful={onDeleteSuccessful} accountDeletionTime={accountDeletionTime} />
-            </SettingSection>
+            </Accordion>
         </FullPageContainer>
         <Footer />
     </div>

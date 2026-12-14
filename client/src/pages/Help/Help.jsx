@@ -9,6 +9,7 @@ import { Accordion } from '@/components/Commons/Accordion'
 import { GhostButton } from '@/components/Commons/Buttons'
 import { Text } from '@/components/Commons/Inputs'
 import { FullPageContainer } from '@/components/Commons/Layout'
+import { PageHeading } from '@/components/Commons/PageHeading'
 
 import './Help.css'
 
@@ -143,33 +144,28 @@ export default function HelpPage() {
 	}, [search])
 
 	return <div className="d-flex flex-column align-self-stretch gap-6">
-		<FullPageContainer>
-			<main className="help-page">
-				<header className="help-header">
-					<h2 className="fore-2">How can we help?</h2>
-					<p className="fore-1 mb-5">Find answers and learn how to make the most of Nyla.</p>
-					<Text left={<Search className="size-1 fore-1" />} value={search}
-						onChange={ev => setSearch(ev.target.value)}
-						placeholder="Search for help..."
-						aria-label="Search help articles"
-						right={search === ""
-							? <></>
-							: <GhostButton aria-label='Clear searched help value' onClick={() => setSearch("")}>
-								<XCircleFill />
-							</GhostButton>}
-					/>
-				</header>
-				<div className="help-content">
-					{filteredSections.length ? filteredSections.map(section => (
-						<HelpSection key={section.id} {...section} />
-					)) : <div className="help-empty card-1">
-						<div className='d-flex flex-column align-items-start'>
-							<h5 className="fore-2 mb-0">No results found</h5>
-							<p className="fore-1 m-0">Try searching with a different keyword</p>
-						</div>
-					</div>}
-				</div>
-			</main>
+		<FullPageContainer className="d-flex flex-column flex-grow-1 align-self-stretch gap-6 mt-6 mb-6">
+			<PageHeading title="How can we help?"
+				subtitle="Find answers and learn how to make the most of Nyla." />
+			<Text left={<Search className="size-1 fore-1" />} value={search}
+				onChange={ev => setSearch(ev.target.value)}
+				placeholder="Search for help..."
+				aria-label="Search help articles"
+				right={search === ""
+					? <></>
+					: <GhostButton aria-label='Clear searched help value' onClick={() => setSearch("")}>
+						<XCircleFill />
+					</GhostButton>} />
+			<div className="help-content">
+				{filteredSections.length ? filteredSections.map(section => (
+					<HelpSection key={section.id} {...section} />
+				)) : <div className="help-empty card-1">
+					<div className='d-flex flex-column align-items-start'>
+						<h5 className="fore-2 mb-0">No results found</h5>
+						<p className="fore-1 m-0">Try searching with a different keyword</p>
+					</div>
+				</div>}
+			</div>
 		</FullPageContainer>
 		<Footer />
 	</div>

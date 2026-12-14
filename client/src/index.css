@@ -65,7 +65,6 @@ code {
 }
 
 @supports (height: 100dvh) {
-
 	html,
 	body,
 	#root {

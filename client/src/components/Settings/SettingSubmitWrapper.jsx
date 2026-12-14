@@ -5,17 +5,8 @@ import { useStatus } from '@/hooks'
 
 import { Button } from '@/components/Commons/Buttons'
 import { StatusLayout } from '@/components/Commons/Layout'
-import { Accordion } from '@/components/Commons/Accordion'
 
-import './Settings.css'
-
-function Title({ children }) {
-    return <h2 className="fore-2 mb-0">{children}</h2>
-}
-
-function SettingSection(props) {
-    return <Accordion {...props} />
-}
+import './SettingSubmitWrapper.css'
 
 function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onSubmit, onSuccess, onCancel, confirmDisabled, editDisabled }) {
     const [isEditing, setEditing] = useState(false)
@@ -58,4 +49,4 @@ function SettingSubmitWrapper({ value, setValue, isInvalid, onRenderSetting, onS
     </form>
 }
 
-export { SettingSection, SettingSubmitWrapper, Title }
+export { SettingSubmitWrapper }

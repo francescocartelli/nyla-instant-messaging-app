@@ -1,8 +1,6 @@
 import { useCallback } from 'react'
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom'
 
-import './App.css'
-
 import '@/styles/misc.css'
 import '@/styles/schemes.css'
 import '@/styles/spacing.css'

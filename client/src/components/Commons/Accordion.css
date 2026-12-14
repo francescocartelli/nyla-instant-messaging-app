@@ -1,19 +1,18 @@
-
 .accordion {
     display: flex;
     flex-direction: column;
     align-self: stretch;
     border: 1px solid var(--border-1);
-    border-radius: 0.75rem;
+    border-radius: var(--border-radius-4);
     overflow: hidden;
-    margin-bottom: 1rem;
+    margin-bottom: var(--spacing-5);
 }
 
 .accordion-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: var(--spacing-6);
     cursor: pointer;
     list-style: none;
     transition: background-color 0.2s ease;
@@ -24,23 +23,22 @@
 }
 
 .accordion-header:hover {
-    background-color: var(--background-2);
+    color: var(--text-primary-hover);
 }
 
-.accordion-header > div {
+.accordion-header>div {
     min-width: 0;
 }
 
 .accordion-description {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    max-width: 42rem;
+    font-size: var(--font-size-90);
+    line-height: var(--line-height-normal);
     opacity: 0.8;
 }
 
 .accordion-icon {
-    width: 2rem;
-    height: 2rem;
+    width: var(--spacing-7);
+    height: var(--spacing-7);
     flex-shrink: 0;
     opacity: 0.8;
 }
@@ -65,27 +63,10 @@
     gap: var(--spacing-5);
     padding: var(--spacing-5);
     margin-top: var(--spacing-3);
-    border-top: 1px solid var(--border-1);
 }
 
 .accordion-footer {
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: var(--font-size-80);
+    line-height: var(--line-height-normal);
     opacity: 0.7;
-}
-
-.accordion:last-child .accordion-icon {
-    color: var(--danger);
-}
-
-@media (max-width: 576px) {
-    .accordion-header {
-        padding: 1rem;
-        gap: 1rem;
-    }
-
-    .accordion-content {
-        padding: 1rem;
-        gap: 1rem;
-    }
 }

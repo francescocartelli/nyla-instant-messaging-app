@@ -19,9 +19,3 @@
 .settings-form button {
     flex-shrink: 0;
 }
-
-@media (max-width: 576px) {
-    .settings-form {
-        gap: 0.5rem;
-    }
-}
