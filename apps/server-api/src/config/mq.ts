@@ -25,6 +25,6 @@ export const connect = async (url: string) => {
     }
 }
 
-export const publish = (...args: Parameters<typeof _redisClient.publish>) => _redisClient.publish(...args)
+export const publish = (...args: Parameters<typeof _redisClient.publish>) => _redisClient?.publish(...args)
 
-export const close = (...args: Parameters<typeof _redisClient.quit>) => _redisClient.quit(...args)
+export const close = (...args: Parameters<typeof _redisClient.quit>) => _redisClient?.quit(...args)

@@ -29,10 +29,8 @@ describe('API server users tests', () => {
 		app = (await import('../app.ts')).default
 
 		const { connect: connectDb } = await import('../src/config/db.ts')
-		const { connect: connectMq } = await import('../src/config/mq.ts')
 
 		await connectDb(process.env.DATABASE_URL as string, process.env.DATABASE_NAME as string)
-		await connectMq(process.env.MQ_SERVER_URL as string)
 
 		const results = await Promise.all(signupRequests.map(createSignUser(app)))
 
@@ -51,10 +49,8 @@ describe('API server users tests', () => {
 			.set('Cookie', jwtCookie(users[0].jwt))
 
 		const { close: closeDb } = await import('../src/config/db.ts')
-		const { close: closeMq } = await import('../src/config/mq.ts')
 
 		await closeDb()
-		await closeMq()
 	})
 
 	test.each([{
