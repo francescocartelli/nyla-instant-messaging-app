@@ -17,7 +17,7 @@ function ChatAlert({ icon, title, subtitle }) {
     </>
 }
 
-function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete, onDeleteChatSubscription }) {
+function Chat({ chat, chatStatus, isBadRequest, isUnauthorized, isNotFound, onOpenChatEditor, onChatDelete, onDeleteChatSubscription }) {
     useEffect(() => {
         const unsubDeleteChat = onDeleteChatSubscription(onChatDelete)
         return unsubDeleteChat
@@ -39,10 +39,26 @@ function Chat({ chat, chatStatus, isUnauthorized, onOpenChatEditor, onChatDelete
                     {chat.isGroup && <span className="fs-80 fore-2">{`${chat.nUsers} users`}</span>}
                 </div>
                 <Button className="circle" onClick={onOpenChatEditor}><ThreeDotsVertical className="size-1" /></Button></>}
-            error={isUnauthorized ?
-                <ChatAlert icon={<KeyFill className="size-2 fore-2" />} title="The requested chat is protected..." subtitle="You do not have permission to access to this chat" /> :
-                <ChatAlert icon={<QuestionCircle className="size-2 fore-2" />} title="The requested chat cannot be loaded..." subtitle="Maybe the chat was deleted or the link is compromised" />}
-        />
+            error={isBadRequest
+                ? <ChatAlert
+                    icon={<QuestionCircle className="size-2 fore-2" />}
+                    title="Invalid chat link"
+                    subtitle="The link may be invalid or malformed. Please check it and try again." />
+                : isUnauthorized
+                    ? <ChatAlert
+                        icon={<KeyFill className="size-2 fore-2" />}
+                        title="Access restricted"
+                        subtitle="You don't have permission to access this chat." />
+                    : isNotFound
+                        ? <ChatAlert
+                            icon={<QuestionCircle className="size-2 fore-2" />}
+                            title="Chat not found"
+                            subtitle="This chat may have been deleted or the link may be invalid." />
+                        : <ChatAlert
+                            icon={<QuestionCircle className="size-2 fore-2" />}
+                            title="Unable to load chat"
+                            subtitle="Something went wrong while loading this chat. Please try again later."
+                        />} />
     </div>
 }
 

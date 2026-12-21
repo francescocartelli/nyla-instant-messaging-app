@@ -3,11 +3,11 @@ import { createContext } from 'react'
 import useWS from '@/hooks/useWS'
 
 const channelTypes = {
-    createMessageInChat: idChat => `MESSAGE_CREATE_${idChat}`,
-    updatedMessageInChat: idChat => `MESSAGE_UPDATE_${idChat}`,
-    deleteMessageInChat: idChat => `MESSAGE_DELETE_${idChat}`,
-    deleteChat: idChat => `CHAT_DELETE_${idChat}`,
-    createMessage: () => 'MESSAGE_CREATE'
+    createMessageInChat: idChat => `message.created.${idChat}`,
+    updatedMessageInChat: idChat => `message.updated.${idChat}`,
+    deleteMessageInChat: idChat => `message.deleted.${idChat}`,
+    deleteChat: idChat => `chat.deleted.${idChat}`,
+    createMessage: () => 'message.created'
 }
 
 const WebSocketContext = createContext()

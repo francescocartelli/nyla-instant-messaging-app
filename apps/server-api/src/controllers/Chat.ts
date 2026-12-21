@@ -99,7 +99,7 @@ export const deleteChat = async (
     const { deletedCount } = await chatServices.deleteChat(id.toString())
     if (deletedCount < 1) return res.status(304).json({ message: NO_CHAT_DELETED })
 
-    mqServices.deleteChat(res.locals.chatUsers, { chat: id.toString() })
+    mqServices.deleteChatWSEvent(res.locals.chatUsers, { chat: id.toString() })
 
     res.end()
 }

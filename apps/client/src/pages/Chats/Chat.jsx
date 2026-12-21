@@ -25,13 +25,15 @@ function ChatPage({ user }) {
     const [chatStatus, chatStatusActions] = useStatus()
     const [userStatus, userStatusActions] = useStatus()
 
+    const [isBadRequest, setBadRequest] = useState(false)
     const [isUnauthorized, setUnauthorized] = useState(false)
+    const [isNotFound, setNotFound] = useState(false)
 
     const navigate = useNavigate()
 
     const onOpenChatEditor = useCallback(() => navigate(`/chats/${id}/editor`), [navigate, id])
     const onCloseChatEditor = useCallback(() => navigate(`/chats/${id}`), [navigate, id])
-    const onDeleteChat = useCallback(() => navigate('/chats'), [navigate])
+    const onDeleteChat = useCallback(() => window.location.reload(), [])
 
     const initCallback = useCallback(done => {
         const controller = new AbortController()
@@ -40,7 +42,12 @@ function ChatPage({ user }) {
 
         chatAPI.getChat(id).then(res => res.json())
             .then(chat => { setChat(chat); chatStatusActions.setReady() })
-            .catch(err => { setUnauthorized(err.status === 401); chatStatusActions.setError() })
+            .catch(err => {
+                setBadRequest(err.status === 400)
+                setUnauthorized(err.status === 401)
+                setNotFound(err.status === 404)
+                chatStatusActions.setError()
+            })
         chatAPI.getChatUsers(id).then(res => res.json())
             .then(users => { setUsers(users); userStatusActions.setReady() })
             .catch(userStatusActions.setError)
@@ -72,7 +79,7 @@ function ChatPage({ user }) {
             <Route path='/editor' element={<ChatEditor id={id} user={user} chat={chat} setChat={setChat} users={users} areUsersLoading={userStatus.isLoading} setUsers={setUsers} close={onCloseChatEditor} />} />
             <Route index element={
                 <>
-                    <Chat chat={fullChat} chatStatus={chatStatus} isUnauthorized={isUnauthorized}
+                    <Chat chat={fullChat} chatStatus={chatStatus} isBadRequest={isBadRequest} isUnauthorized={isUnauthorized} isNotFound={isNotFound}
                         onOpenChatEditor={onOpenChatEditor}
                         onChatDelete={onDeleteChat}
                         onDeleteChatSubscription={onDeleteChatSubscription} />

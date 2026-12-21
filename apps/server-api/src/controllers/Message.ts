@@ -67,7 +67,7 @@ export const createMessage = async (req: AuthRequest, res: Response) => {
     chatServices.updateChatLog(chat as string)
 
     // write on mq
-    mqServices.createMessage(res.locals.chatUsers, {
+    mqServices.createMessageWSEvent(res.locals.chatUsers, {
         id: id.toString(),
         ...newMessage,
         createdAt: new Date()
@@ -85,7 +85,7 @@ export const updateMessage = async (req: AuthRequest, res: Response) => {
     const { value: updatedMessage, ok: isModified } = await messageServices.updateMessage(idChat as string, idMessage as string, messageUpdate)
     if (!isModified || !updatedMessage) return res.status(304).json({ message: notModified() })
 
-    mqServices.updateMessage(res.locals.chatUsers, {
+    mqServices.updateMessageWSEvent(res.locals.chatUsers, {
         ...updatedMessage,
         chat: idChat as string,
         chatName: res.locals.chatName,
@@ -105,7 +105,7 @@ export const deleteMessage = async (req: AuthRequest, res: Response) => {
     if (!isModified) return res.status(304).json({ message: notDeleted("message") })
 
     // send message on mq
-    mqServices.deleteMessage(res.locals.chatUsers, {
+    mqServices.deleteMessageWSEvent(res.locals.chatUsers, {
         ...deletedMessage,
         chat: idChat as string,
         chatName: res.locals.chatName,

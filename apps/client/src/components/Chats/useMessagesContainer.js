@@ -103,9 +103,9 @@ export default function useMessagesContainer(
     useInit(initCallback)
 
     useEffect(() => {
-        const unsubCreateMessage = onCreateMessageSubscription(({ message }) => messageReceived(message))
-        const unsubUpdateMessage = onUpdateMessageSubscription(({ message }) => messageUpdated(message))
-        const unsubDeleteMessage = onDeleteMessageSubscription(({ message }) => messageDeleted(message))
+        const unsubCreateMessage = onCreateMessageSubscription(({ payload }) => messageReceived(payload))
+        const unsubUpdateMessage = onUpdateMessageSubscription(({ payload }) => messageUpdated(payload))
+        const unsubDeleteMessage = onDeleteMessageSubscription(({ payload }) => messageDeleted(payload))
 
         return () => {
             unsubCreateMessage()
