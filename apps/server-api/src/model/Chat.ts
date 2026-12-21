@@ -102,3 +102,11 @@ export const newChat = ({ name, users, isGroup }: NewChatInput): NewChat => {
         updatedAt: new Date()
     }
 }
+
+type ChatPayload = {
+    chat: string
+}
+
+export const deleteChatPayload = ({ chat }: { chat: string }): ChatPayload => ({
+    chat: chat.toString()
+})

@@ -1,18 +1,24 @@
 import { publish } from "../config/mq.ts"
+import { deleteChatPayload } from "../model/Chat.ts"
 
-import { mqCreateMessage, mqDeleteChat, mqDeleteMessage, MqMessage, MqMessageInput, mqUpdateMessage } from "../model/Mq.ts"
-
-type MessageModel<T> = (message: T) => MqMessage
+import { createWSEvent, EventType } from "../model/Events.ts"
+import { createMessagePayload, deleteMessagePayload, updateMessagePayload } from "../model/Message.ts"
 
 type Recipient = string
 
-const createMessageBroadcast = (message: string) => (recipient: Recipient) => publish(`user:${recipient}`, message)
-const broadcastMessage = (recipients: Array<Recipient>, message: string) => Promise.all(recipients.map(createMessageBroadcast(message)))
+const encode = JSON.stringify
 
-const createMqBroadcast = <T>(messageModel: MessageModel<T>) => (recipients: Array<Recipient>, message: T) => broadcastMessage(recipients, JSON.stringify(messageModel(message)))
+const createMessageBroadcast = (encoded: string) => (recipient: Recipient) => publish(`user:${recipient}`, encoded)
+const broadcastMessage = <T>(recipients: Array<Recipient>, decoded: T) => Promise.all(recipients.map(createMessageBroadcast(encode(decoded))))
 
-export const createMessage = createMqBroadcast<MqMessageInput>(mqCreateMessage)
-export const updateMessage = createMqBroadcast<MqMessageInput>(mqUpdateMessage)
-export const deleteMessage = createMqBroadcast<MqMessageInput>(mqDeleteMessage)
+const createWSEventOverMqService = <T>(eventType: EventType, createPayload: any) =>
+    (recipients: Array<Recipient>, payload: T) =>
+        broadcastMessage(
+            recipients,
+            createWSEvent(eventType, createPayload(payload))
+        )
 
-export const deleteChat = createMqBroadcast(mqDeleteChat)
+export const createMessageWSEvent = createWSEventOverMqService('message.created', createMessagePayload)
+export const updateMessageWSEvent = createWSEventOverMqService('message.updated', updateMessagePayload)
+export const deleteMessageWSEvent = createWSEventOverMqService('message.deleted', deleteMessagePayload)
+export const deleteChatWSEvent = createWSEventOverMqService('chat.deleted', deleteChatPayload)

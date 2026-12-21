@@ -23,18 +23,19 @@ function useWS(user) {
         ws.current = new WebSocket(import.meta.env.VITE_WSS_URL)
         ws.current.onopen = () => { console.log('WS open') }
         ws.current.onclose = () => { console.log('WS close') }
-        ws.current.onmessage = (message) => {
-            const { type, chat, ...data } = JSON.parse(message.data)
-            const chatChannel = `${type}_${chat}`
+        ws.current.onmessage = (encoded) => {
+            const message = JSON.parse(encoded.data)
+            const chat = message.payload?.chat
+            const chatChannel = message.event + (chat ? `.${chat}` : '')
             // lookup for a listening (is rendered) chat on message create or delete
             // if no chat is listening (is rendered) send message into generic channel for push mechanism
-            if (channels.current[chatChannel]) channels.current[chatChannel](data)
-            else channels.current[type]?.(data)
+            if (channels.current[chatChannel]) channels.current[chatChannel](message)
+            else channels.current[message.event]?.(message)
         }
         return () => { ws.current.close() }
     }, [user])
 
-    return [ subscribe, unsubscribe ]
+    return [subscribe, unsubscribe]
 }
 
 export default useWS

@@ -42,12 +42,12 @@ function PushContainer({ maxNoticationsN = 4 }) {
         })
 
         const channelDefault = channelTypes.createMessage()
-        subscribe(channelDefault, ({ message }) => {
+        subscribe(channelDefault, ({ payload }) => {
             addNotification({
-                id: message.id,
-                onClick: () => { navigate(`/chats/${message.idChat}`) },
-                title: message.chatName ? <>Message from <b>{message.senderUsername}</b> in <b>{message.chatName}</b></> : <>Message from <b>{message.senderUsername}</b></>,
-                text: flatRTNodes(message.content)
+                id: payload.id,
+                onClick: () => { navigate(`/chats/${payload.idChat}`) },
+                title: payload.chatName ? <>Message from <b>{payload.senderUsername}</b> in <b>{payload.chatName}</b></> : <>Message from <b>{payload.senderUsername}</b></>,
+                text: flatRTNodes(payload.content)
             })
         })
         return () => { unsubscribe(channelDefault) }
